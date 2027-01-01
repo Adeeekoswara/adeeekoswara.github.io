@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>@adeeekoswara</title>
-  <meta name="theme-color" content="#030407" id="metaThemeColor" />
+  <meta name="theme-color" content="#030407" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
   <style>
     :root {
       --bg-base: #030407;
@@ -17,44 +18,45 @@
         radial-gradient(ellipse 76% 52% at 50% 78%, rgba(30, 38, 56, 0.44) 0%, transparent 64%),
         linear-gradient(170deg, #07090f 0%, #000000 52%, #080b14 100%);
       --grain-opacity: 0.028;
-      --card-bezel: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.09) 48%, rgba(255, 255, 255, 0.16) 100%);
-      --card-rim-light: rgba(255, 255, 255, 0.52);
-      --card-rim-depth: rgba(0, 0, 0, 0.72);
-      --needs-bg: rgba(16, 18, 26, 0.42);
-      --needs-backdrop: rgba(0, 0, 0, 0.24);
-      --needs-chip-bg: rgba(255, 255, 255, 0.09);
-      --needs-chip-hover: rgba(255, 255, 255, 0.20);
       --text: #f3f4f6;
       --muted: rgba(229, 231, 235, 0.56);
       --divider: rgba(255, 255, 255, 0.09);
-      --head-bg: rgba(6, 6, 9, 0.76);
-      --glass-bg: rgba(255, 255, 255, 0.07);
-      --glass-hover: rgba(255, 255, 255, 0.16);
-      --glass-border: rgba(255, 255, 255, 0.18);
+      --head-bg: rgba(6, 6, 9, 0.78);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-hover: rgba(255, 255, 255, 0.18);
+      --glass-border: rgba(255, 255, 255, 0.22);
       --glass-stroke: rgba(255, 255, 255, 0.16);
       --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       --card-bg: #08080a;
       --card-border: rgba(255, 255, 255, 0.16);
-      --card-shadow: 0 18px 46px rgba(0, 0, 0, 0.84);
-      --card-front-shadow: 0 28px 66px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.86);
+      --card-front-shadow: 0 28px 66px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+      --card-playing-shadow: 0 34px 78px rgba(0, 0, 0, 0.98), 0 0 0 1px rgba(255, 255, 255, 0.46), 0 0 28px rgba(180, 205, 255, 0.16);
       --track-bg: rgba(255, 255, 255, 0.14);
       --thumb-bg: #ffffff;
       --thumb-glow: rgba(255, 255, 255, 0.55);
-      --dock-bg: rgba(14, 14, 18, 0.78);
+      --dock-bg: rgba(14, 14, 18, 0.80);
       --dock-border: rgba(255, 255, 255, 0.18);
       --dock-shadow: 0 16px 40px rgba(0, 0, 0, 0.90), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       --drawer-bg: rgba(14, 14, 18, 0.94);
-      --drawer-backdrop: rgba(0, 0, 0, 0.65);
-      --drawer-item-bg: rgba(255, 255, 255, 0.05);
-      --drawer-item-hover: rgba(255, 255, 255, 0.12);
+      --drawer-backdrop: rgba(0, 0, 0, 0.62);
+      --drawer-item-bg: rgba(255, 255, 255, 0.06);
+      --drawer-item-hover: rgba(255, 255, 255, 0.14);
+      --needs-bg: rgba(16, 18, 26, 0.42);
+      --needs-backdrop: rgba(0, 0, 0, 0.24);
+      --needs-chip-bg: rgba(255, 255, 255, 0.09);
+      --needs-chip-hover: rgba(255, 255, 255, 0.20);
       --chev-bg: rgba(12, 12, 16, 0.60);
       --chev-color: #ffffff;
       --chev-border: rgba(255, 255, 255, 0.22);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html {
-      scroll-behavior: smooth;
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background-color: var(--bg-base);
     }
     body {
@@ -65,13 +67,8 @@
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding-bottom: 204px;
-      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
     }
 
-    /* Subtle tactile film grain overlay */
     body::before {
       content: "";
       position: fixed;
@@ -91,12 +88,11 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--divider);
-      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
     }
     .site-head-inner {
       max-width: 920px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -110,82 +106,127 @@
       text-decoration: none;
     }
 
-
-    /* Main */
+    /* Main — 3D vertically stacked swipe deck */
     main {
       position: relative;
       z-index: 1;
+      width: 100%;
       max-width: 920px;
+      height: calc(100vh - 48px);
+      height: calc(100dvh - 48px);
       margin: 0 auto;
+      overflow: hidden;
+      perspective: 1400px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .stack-section {
-      position: relative;
-      padding: 10px 0 12px;
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      z-index: 10;
       border-bottom: none;
-      overflow: hidden;
+      overflow: visible;
+      transform-origin: center center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, filter 0.38s ease;
+    }
+    .stack-section.v-dragging {
+      transition: none !important;
+    }
+    .stack-section.v-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .stack-section.is-active-deck {
+      z-index: 45;
+    }
+    .stack-section.is-wishlist {
+      margin-bottom: 0;
+    }
+    @media (max-width: 640px) {
+      .stack-section {
+        top: 42%;
+      }
     }
     .stack-head {
       position: absolute;
-      top: 12px;
-      left: 14px;
-      z-index: 45;
+      top: 50%;
+      left: 18px;
+      transform: translateY(-50%);
+      z-index: 65;
       pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    @media (max-width: 640px) {
+      .stack-head {
+        left: 10px;
+      }
     }
     .capsule {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--text);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-stroke);
+      background: rgba(12, 14, 20, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.20);
       box-shadow: var(--glass-shadow);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       padding: 5px 12px;
       border-radius: 999px;
-      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    .capsule.wish-pill {
+      border-color: rgba(255, 77, 109, 0.50);
+      background: rgba(255, 77, 109, 0.16);
     }
 
-    /* Horizontal Stacked Swipe Deck */
+    /* Horizontal Stacked Swipe Deck (+10% larger cards) */
     .hdeck-viewport {
       position: relative;
       width: 100%;
-      max-width: 760px;
-      height: 274px;
+      max-width: 780px;
+      height: 294px;
       margin: 0 auto;
-      touch-action: pan-y;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
       cursor: grab;
       perspective: 1100px;
-      overflow: visible;
+      overflow: hidden;
     }
     .hdeck-viewport:active { cursor: grabbing; }
     @media (max-width: 640px) {
-      .hdeck-viewport { height: 186px; }
+      .hdeck-viewport { height: 198px; }
     }
 
-    /* Portrait 9:16 vertical deck variant (compact so next deck peeks below!) */
     .hdeck-viewport.portrait {
-      height: 332px;
-      max-width: 520px;
+      height: 368px;
+      max-width: 560px;
     }
     .hdeck-viewport.portrait .frame {
-      width: 174px;
+      width: 192px;
       aspect-ratio: 9 / 16;
     }
     @media (max-width: 640px) {
-      .hdeck-viewport.portrait { height: 304px; }
-      .hdeck-viewport.portrait .frame { width: 158px; }
+      .hdeck-viewport.portrait { height: 334px; }
+      .hdeck-viewport.portrait .frame { width: 174px; }
     }
 
-    /* Clean Liquid Glass Bevel Card */
+    /* Sleek Liquid Glass Bevel Card (+10% landscape) */
     .frame {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 58%;
+      width: 64%;
       aspect-ratio: 16 / 9;
       border-radius: 20px;
       overflow: hidden;
@@ -199,12 +240,12 @@
         opacity 0.28s var(--ease),
         filter 0.28s var(--ease),
         border-color 0.24s var(--ease),
-        box-shadow 0.28s var(--ease);
+        box-shadow 0.32s var(--ease);
     }
     @media (max-width: 640px) {
       .frame {
-        width: 74%;
-        border-radius: 16px;
+        width: 81%;
+        border-radius: 17px;
       }
     }
     .frame::before {
@@ -214,7 +255,7 @@
       z-index: 4;
       pointer-events: none;
       border-radius: inherit;
-      background: linear-gradient(148deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.05) 30%, rgba(255,255,255,0) 58%, rgba(255,255,255,0.12) 100%);
+      background: linear-gradient(148deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 32%, rgba(255,255,255,0) 60%);
     }
     .frame.dragging { transition: none !important; }
     .frame.is-hidden {
@@ -223,12 +264,17 @@
       visibility: hidden;
     }
     .frame.is-front {
-      border-color: var(--glass-border);
+      border-color: rgba(255, 255, 255, 0.34);
       box-shadow: var(--card-front-shadow);
+    }
+    /* Playing card pops smoothly slightly larger */
+    .frame.is-front.is-playing {
+      border-color: rgba(255, 255, 255, 0.56);
+      box-shadow: var(--card-playing-shadow);
     }
 
     .frame img.poster,
-    .frame iframe.inline-iframe {
+    .frame .wistia-slot {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -242,9 +288,18 @@
       z-index: 1;
       pointer-events: none;
     }
-    .frame iframe.inline-iframe {
+    .frame .wistia-slot {
       z-index: 2;
       pointer-events: none;
+      overflow: hidden;
+    }
+    .frame .wistia-slot .wistia_embed,
+    .frame .wistia-slot iframe,
+    .frame .wistia-slot video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      pointer-events: none !important;
     }
 
     /* Full-card swipe & tap surface */
@@ -257,17 +312,16 @@
     }
     .card-gesture-layer:active { cursor: grabbing; }
 
-    /* Minimal Corner Sound Toggle (only on front card) */
-    .mute-btn {
+    /* Corner Controls on front card: Heart/Wishlist (left) + Sound (right) */
+    .card-ctrl-btn {
       position: absolute;
-      right: 11px;
-      bottom: 11px;
-      z-index: 8;
+      bottom: 10px;
+      z-index: 9;
       width: 32px;
       height: 32px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.30);
-      background: rgba(10, 10, 14, 0.58);
+      background: rgba(10, 10, 14, 0.60);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #fff;
@@ -275,11 +329,19 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
     }
-    .frame.is-front .mute-btn { display: inline-flex; }
-    .mute-btn:hover { background: rgba(0, 0, 0, 0.78); transform: scale(1.06); }
-    .mute-btn:active { transform: scale(0.94); }
+    .frame.is-front .card-ctrl-btn { display: inline-flex; }
+    .card-ctrl-btn:hover { background: rgba(0, 0, 0, 0.80); transform: scale(1.08); }
+    .card-ctrl-btn:active { transform: scale(0.92); }
+    .mute-btn { right: 10px; }
+    .like-btn { left: 10px; }
+    .like-btn.liked {
+      color: #ff4d6d;
+      border-color: rgba(255, 77, 109, 0.62);
+      background: rgba(255, 77, 109, 0.18);
+    }
+    .like-btn.liked svg { fill: #ff4d6d; stroke: #ff4d6d; }
 
     /* Subtle Tap Flash Indicator */
     .tap-flash {
@@ -308,24 +370,13 @@
       transform: translate(-50%, -50%) scale(1);
     }
 
-    /* One-shot subtle cue animation */
-    @keyframes peekNudge {
-      0%   { transform: translate(-50%, -50%) translate3d(0%, 0, 0) scale(1); }
-      32%  { transform: translate(-50%, -50%) translate3d(-9%, 0, 0) scale(0.985) rotateY(2deg); }
-      62%  { transform: translate(-50%, -50%) translate3d(2.5%, 0, 0) scale(1); }
-      100% { transform: translate(-50%, -50%) translate3d(0%, 0, 0) scale(1); }
-    }
-    .frame.nudge-once {
-      animation: peekNudge 0.95s var(--ease) 1;
-    }
-
-    /* Micro Glass Edge Chevrons */
+    /* Edge Chevrons */
     .edge-chevron {
       position: absolute;
       top: 50%;
       z-index: 40;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       border: 1px solid var(--chev-border);
       background: var(--chev-bg);
@@ -338,25 +389,33 @@
       justify-content: center;
       cursor: pointer;
       transform: translateY(-50%);
-      transition: opacity 0.28s var(--ease), background 0.2s, transform 0.2s;
+      transition: opacity 0.25s var(--ease), background 0.2s;
     }
     .edge-chevron:hover { background: var(--glass-hover); }
     .edge-chevron.prev { left: 10px; }
     .edge-chevron.next { right: 10px; }
     .edge-chevron.hidden { opacity: 0; pointer-events: none; }
 
-    /* Ultra-clean Progress Bar Pill ONLY (no numbers, no text hint) */
+    /* Minimal Progress Bar Pill */
     .slide-pill-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 6px;
+      margin-top: -10px;
       padding: 0 20px;
+      position: relative;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease);
+    }
+    .stack-section.is-active-deck .slide-pill-wrap {
+      opacity: 1;
     }
     .slide-track {
       position: relative;
-      width: 118px;
-      height: 4px;
+      width: 110px;
+      height: 3.5px;
       border-radius: 99px;
       background: var(--track-bg);
       overflow: hidden;
@@ -369,28 +428,28 @@
       border-radius: 99px;
       background: var(--thumb-bg);
       box-shadow: 0 0 10px var(--thumb-glow);
-      transition: transform 0.4s var(--ease), background 0.35s var(--ease);
+      transition: transform 0.36s var(--ease);
     }
 
-    /* Floating Harga Video — pinned top-right, non-closable */
+    /* Floating Harga Video — compact top-right, non-closable */
     #floating-harga {
       position: fixed;
-      top: max(10px, env(safe-area-inset-top));
-      right: 14px;
+      top: max(8px, env(safe-area-inset-top));
+      right: 12px;
       z-index: 920;
     }
     #floating-harga .fh-link {
       display: block;
-      width: 118px;
+      width: 94px;
       overflow: hidden;
-      border-radius: 12px;
+      border-radius: 11px;
       background: #141414;
       border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       outline: none;
       transition: transform 0.2s var(--ease);
     }
-    #floating-harga .fh-link:hover { transform: scale(1.03); }
+    #floating-harga .fh-link:hover { transform: scale(1.04); }
     #floating-harga video {
       width: 100%;
       height: auto;
@@ -398,10 +457,10 @@
       pointer-events: none;
     }
     @media (max-width: 640px) {
-      #floating-harga .fh-link { width: 98px; border-radius: 10px; }
+      #floating-harga .fh-link { width: 78px; border-radius: 10px; }
     }
 
-    /* Floating Price Note — bottom-center above dock, transparent, expandable, non-closable */
+    /* Floating Price & Promo Note — tap anywhere to expand, big red X to collapse, never permanently closed */
     #fnote {
       position: fixed;
       bottom: max(62px, calc(env(safe-area-inset-bottom) + 54px));
@@ -409,73 +468,73 @@
       transform: translateX(-50%);
       z-index: 880;
       width: calc(100% - 28px);
-      max-width: 340px;
-      background: rgba(14, 16, 24, 0.36);
+      max-width: 310px;
+      background: rgba(14, 16, 24, 0.38);
       backdrop-filter: blur(24px) saturate(165%);
       -webkit-backdrop-filter: blur(24px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.20);
       border-radius: 16px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       color: #f3f4f6;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+      cursor: pointer;
       transition: max-width 0.28s var(--ease), padding 0.28s var(--ease), background 0.25s var(--ease);
     }
     #fnote.expanded {
-      max-width: 390px;
-      padding: 12px 14px;
-      background: rgba(14, 16, 24, 0.50);
+      max-width: 394px;
+      padding: 16px 15px 14px;
+      background: rgba(14, 16, 24, 0.54);
+      cursor: default;
     }
-    .fnote-top {
-      display: flex;
+    .fnote-collapse-x {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 59, 48, 0.20);
+      color: #ff3b30;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background 0.18s var(--ease), transform 0.18s var(--ease);
     }
+    .fnote-collapse-x:hover { background: rgba(255, 59, 48, 0.34); transform: scale(1.06); }
+    #fnote.expanded .fnote-collapse-x { display: inline-flex; }
     .fnote-summary {
-      font-size: 11px;
+      display: block;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.02em;
       color: #f3f4f6;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .fnote-toggle {
-      flex-shrink: 0;
-      font-family: inherit;
-      font-size: 10px;
-      font-weight: 600;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      padding: 3px 9px;
-      cursor: pointer;
-      transition: background 0.18s var(--ease);
+    #fnote.expanded .fnote-summary {
+      text-align: left;
+      padding-right: 38px;
+      font-size: 12.5px;
     }
-    .fnote-toggle:hover { background: rgba(255, 255, 255, 0.24); }
     .fnote-details {
       display: none;
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 11.5px;
       line-height: 1.5;
-      max-height: 52vh;
+      max-height: 54vh;
       overflow-y: auto;
       padding-right: 4px;
     }
-    .fnote-promo {
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      font-size: 11px;
-      line-height: 1.52;
-      color: rgba(243, 244, 246, 0.86);
-    }
-    .fnote-promo p { margin: 0 0 7px; }
-    .fnote-promo p:last-child { margin-bottom: 0; }
-    .fnote-promo strong { color: #ffffff; font-weight: 600; }
     #fnote.expanded .fnote-details { display: block; }
     .fnote-prices {
       display: flex;
@@ -489,14 +548,14 @@
       align-items: center;
       gap: 8px;
     }
-    .fnote-row span:first-child { color: rgba(243, 244, 246, 0.85); }
+    .fnote-row span:first-child { color: rgba(243, 244, 246, 0.86); }
     .fnote-row span:last-child { font-weight: 600; color: #ffffff; white-space: nowrap; }
     .fnote-contacts {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       padding-top: 7px;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .fnote-link {
       display: inline-flex;
@@ -506,10 +565,18 @@
       text-decoration: none;
       font-size: 11px;
       font-weight: 500;
-      opacity: 0.92;
-      transition: opacity 0.18s;
     }
-    .fnote-link:hover { opacity: 1; }
+    .fnote-promo {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 11px;
+      line-height: 1.52;
+      color: rgba(243, 244, 246, 0.86);
+    }
+    .fnote-promo p { margin: 0 0 7px; }
+    .fnote-promo p:last-child { margin-bottom: 0; }
+    .fnote-promo strong { color: #ffffff; font-weight: 600; }
 
     /* Bottom Dock */
     .dock {
@@ -531,7 +598,6 @@
       gap: 8px;
       z-index: 900;
       box-shadow: var(--dock-shadow);
-      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
     }
     .dock-left {
       font-size: 12px;
@@ -548,31 +614,31 @@
     }
     .dock-cta {
       flex: 1;
-      max-width: 220px;
+      max-width: 235px;
       min-width: 0;
       height: 34px;
-      padding: 0 12px;
+      padding: 0 10px;
       border-radius: 999px;
       border: none;
-      background: var(--text);
-      color: var(--bg-base);
+      background: #ffffff;
+      color: #050608;
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.01em;
-      text-transform: none;
+      letter-spacing: -0.01em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-      transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
-    }
-    @media (max-width: 420px) {
-      .dock-cta { font-size: 9.5px; padding: 0 9px; }
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s var(--ease);
     }
     .dock-cta:hover { transform: scale(1.03); }
     .dock-cta:active { transform: scale(0.96); }
+    @media (max-width: 440px) {
+      .dock { padding: 5px 6px 5px 10px; gap: 5px; width: calc(100% - 14px); }
+      .dock-left { font-size: 11px; gap: 4px; }
+      .dock-cta { font-size: 8.6px; padding: 0 7px; }
+      .dock-circle { width: 30px; height: 30px; }
+    }
     .dock-icons { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .dock-circle {
       width: 34px;
@@ -598,50 +664,7 @@
     .dock-circle.wa:hover { background: #1ebe5b; }
     .dock-circle.wa svg { fill: #ffffff !important; stroke: none !important; }
 
-    /* Needs Modal grid items */
-    .needs-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: -6px 0 12px;
-      line-height: 1.4;
-    }
-    .needs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      max-height: 58vh;
-      overflow-y: auto;
-    }
-    .need-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      color: var(--text);
-      text-decoration: none;
-      background: var(--drawer-item-bg);
-      border: 1px solid var(--divider);
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.25;
-      transition: background 0.18s var(--ease), transform 0.15s var(--ease), border-color 0.18s var(--ease);
-    }
-    .need-chip:hover {
-      background: var(--drawer-item-hover);
-      border-color: rgba(37, 211, 102, 0.55);
-      transform: translateY(-1px);
-    }
-    .need-chip span.arrow {
-      color: #25D366;
-      font-weight: 700;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-    .need-chip.full { grid-column: 1 / -1; justify-content: center; font-weight: 600; background: rgba(37, 211, 102, 0.12); border-color: rgba(37, 211, 102, 0.36); }
-
-    /* Category Drawer */
+    /* Drawers */
     .drawer {
       position: fixed;
       inset: 0;
@@ -702,7 +725,7 @@
     }
     .drawer-item:hover { background: var(--drawer-item-hover); }
 
-    /* Transparent frosted glass style for "MAU BIKIN APA?" menu */
+    /* Transparent frosted glass "mau bikin apa?" menu */
     #needsDrawer {
       background: var(--needs-backdrop);
       backdrop-filter: blur(8px);
@@ -715,14 +738,49 @@
       border: 1.5px solid var(--glass-border);
       box-shadow: var(--card-front-shadow);
     }
-    #needsDrawer .need-chip {
+    .needs-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -6px 0 12px;
+      line-height: 1.4;
+    }
+    .needs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      max-height: 58vh;
+      overflow-y: auto;
+    }
+    .need-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
       background: var(--needs-chip-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      transition: background 0.18s var(--ease), transform 0.15s var(--ease), border-color 0.18s var(--ease);
     }
-    #needsDrawer .need-chip:hover {
+    .need-chip:hover {
       background: var(--needs-chip-hover);
+      border-color: rgba(37, 211, 102, 0.55);
+      transform: translateY(-1px);
+    }
+    .need-chip span.arrow { color: #25D366; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .need-chip.full {
+      grid-column: 1 / -1;
+      justify-content: center;
+      font-weight: 600;
+      background: rgba(37, 211, 102, 0.16);
+      border-color: rgba(37, 211, 102, 0.42);
     }
   </style>
 </head>
@@ -731,25 +789,22 @@
   <header class="site-head">
     <div class="site-head-inner">
       <a class="brand" href="#top">@adeeekoswara</a>
-
     </div>
   </header>
 
   <main id="top"></main>
 
-  <!-- Floating Harga Video (sama seperti di Blogspot) -->
+  <!-- Floating Harga Video — compact top-right, non-closable -->
   <div id="floating-harga">
     <a class="fh-link" href="https://wa.me/6281224937647?text=Halo%2C%20saya%20ingin%20tanya%20harga%20%26%20pesan%20produksi" target="_blank" rel="noopener">
       <video src="https://files.catbox.moe/h1bc1x.mp4" autoplay loop muted playsinline preload="auto"></video>
     </a>
   </div>
 
-  <!-- Floating Price Note (bottom-center, transparent, expandable, non-closable) -->
-  <aside id="fnote" aria-label="Daftar Harga">
-    <div class="fnote-top">
-      <span class="fnote-summary">Daftar Harga &amp; Info Produksi</span>
-      <button class="fnote-toggle" id="fnoteToggle" type="button">Perlebar</button>
-    </div>
+  <!-- Floating Price & Promo Note — tap to expand, big red X to collapse -->
+  <aside id="fnote" aria-label="Daftar Harga & Info Produksi">
+    <button class="fnote-collapse-x" id="fnoteCollapseX" type="button" aria-label="Ciutkan">&#215;</button>
+    <span class="fnote-summary">Daftar Harga &amp; Info Produksi</span>
     <div class="fnote-details">
       <div class="fnote-prices">
         <div class="fnote-row"><span>Ilustrasi</span><span>100 rb / menit</span></div>
@@ -810,7 +865,7 @@
     </div>
   </div>
 
-  <!-- Floating Needs Template Drawer ("MAU BIKIN APA?") -->
+  <!-- Needs Template Drawer -->
   <div class="drawer" id="needsDrawer">
     <div class="drawer-card">
       <div class="drawer-head">
@@ -1261,55 +1316,93 @@
 
     const ICON_MUTED = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
     const ICON_SOUND = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    const ICON_HEART = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
     const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
     const ICON_PAUSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
 
+    // Flatten lookup map by Wistia video ID for Wishlist
+    const VIDEO_BY_ID = {};
+    CATEGORIES.forEach(c => {
+      c.items.forEach(it => {
+        VIDEO_BY_ID[it.id] = { ...it, portrait: !!c.portrait };
+      });
+    });
+
+    // Wishlist stored in visitor's localStorage
+    const WISH_KEY = "ak_wishlist_v1";
+    let wishlistIds = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(WISH_KEY) || "[]");
+      if (Array.isArray(raw)) wishlistIds = raw.filter(id => !!VIDEO_BY_ID[id]);
+    } catch (_) {}
+    function saveWishlist() {
+      try { localStorage.setItem(WISH_KEY, JSON.stringify(wishlistIds)); } catch (_) {}
+    }
+
+    function getDisplayCategories() {
+      const list = [];
+      if (wishlistIds.length > 0) {
+        const wItems = wishlistIds.map(id => VIDEO_BY_ID[id]).filter(Boolean);
+        const portCount = wItems.filter(x => x.portrait).length;
+        list.push({
+          key: "wishlist",
+          label: "Wishlist",
+          isWishlist: true,
+          portrait: portCount >= wItems.length / 2,
+          items: wItems
+        });
+      }
+      return list.concat(CATEGORIES);
+    }
+
+    window._wq = window._wq || [];
+    const wistiaHandles = {};
 
     const state = {
       activeIdx: {},
       muted: true,
-      playingCard: null,
-      focusedDeckKey: CATEGORIES[0].key
+      playingCard: null, // { catKey, idx, id }
+      focusedDeckKey: null
     };
-    CATEGORIES.forEach(c => { state.activeIdx[c.key] = 0; });
 
+    let displayCats = [];
     const deckRefs = {};
     const main = document.getElementById("top");
+    let scrollIO = null;
 
-    function buildWistiaSrc(id, muted) {
-      const params = [
-        "autoPlay=true",
-        "endVideoBehavior=default",
-        "playsinline=true",
-        "silentAutoPlay=allow",
-        `muted=${muted ? "true" : "false"}`,
-        "controlsVisibleOnLoad=false",
-        "playbar=false",
-        "fullscreenButton=false",
-        "smallPlayButton=false",
-        "volumeControl=false",
-        "settingsControl=false",
-        "qualityControl=false",
-        "seo=false"
-      ].join("&");
-      return `https://fast.wistia.net/embed/iframe/${id}?${params}`;
-    }
+    function buildDecks(autoPlayCurrent = false) {
+      displayCats = getDisplayCategories();
+      displayCats.forEach(c => {
+        if (state.activeIdx[c.key] === undefined) state.activeIdx[c.key] = 0;
+        if (state.activeIdx[c.key] >= c.items.length) state.activeIdx[c.key] = Math.max(0, c.items.length - 1);
+      });
+      if (!state.focusedDeckKey || !displayCats.find(c => c.key === state.focusedDeckKey)) {
+        state.focusedDeckKey = displayCats[0].key;
+      }
 
-    function initDOM() {
-      main.innerHTML = CATEGORIES.map((cat, catIndex) => {
-        const cardsHtml = cat.items.map((item, idx) => `
-          <div class="frame" data-cat="${cat.key}" data-idx="${idx}">
-            <img class="poster" src="${item.poster || ""}" alt="" loading="${catIndex === 0 && idx < 2 ? "eager" : "lazy"}" draggable="false" />
-            <div class="card-gesture-layer" data-gesture-cat="${cat.key}" data-gesture-idx="${idx}"></div>
-            <div class="tap-flash" aria-hidden="true"></div>
-            <button class="mute-btn" type="button" data-mute-btn="1" aria-label="Suara">${ICON_MUTED}</button>
-          </div>
-        `).join("");
+      // Reset observer before DOM rebuild
+      if (scrollIO) { scrollIO.disconnect(); scrollIO = null; }
+      Object.keys(deckRefs).forEach(k => delete deckRefs[k]);
+
+      main.innerHTML = displayCats.map((cat, catIndex) => {
+        const cardsHtml = cat.items.map((item, idx) => {
+          const liked = wishlistIds.includes(item.id);
+          return `
+            <div class="frame" data-cat="${cat.key}" data-idx="${idx}" data-vid="${item.id}">
+              <img class="poster" src="${item.poster || ""}" alt="" loading="${catIndex === 0 && idx < 2 ? "eager" : "lazy"}" draggable="false" />
+              <div class="wistia-slot" data-slot-for="${item.id}"></div>
+              <div class="card-gesture-layer"></div>
+              <div class="tap-flash" aria-hidden="true"></div>
+              <button class="card-ctrl-btn like-btn ${liked ? "liked" : ""}" type="button" data-like-id="${item.id}" aria-label="Simpan ke Wishlist">${ICON_HEART}</button>
+              <button class="card-ctrl-btn mute-btn" type="button" data-mute-btn="1" aria-label="Suara">${state.muted ? ICON_MUTED : ICON_SOUND}</button>
+            </div>
+          `;
+        }).join("");
 
         return `
-          <section class="stack-section" id="sec-${cat.key}" data-section-cat="${cat.key}">
+          <section class="stack-section ${cat.isWishlist ? "is-wishlist" : ""} ${cat.key === state.focusedDeckKey ? "is-active-deck" : ""}" id="sec-${cat.key}" data-section-cat="${cat.key}">
             <div class="stack-head">
-              <span class="capsule">${cat.label}</span>
+              <span class="capsule ${cat.isWishlist ? "wish-pill" : ""}">${cat.isWishlist ? "&#9829; Wishlist" : cat.label}</span>
             </div>
             <div class="hdeck-viewport ${cat.portrait ? "portrait" : ""}" data-deck-cat="${cat.key}" tabindex="0" aria-label="Deck ${cat.label}">
               <button class="edge-chevron prev" data-chev-cat="${cat.key}" data-chev-dir="-1" type="button" aria-label="Sebelumnya">
@@ -1327,7 +1420,7 @@
         `;
       }).join("");
 
-      CATEGORIES.forEach(cat => {
+      displayCats.forEach(cat => {
         const sec = document.getElementById(`sec-${cat.key}`);
         const deck = sec.querySelector(".hdeck-viewport");
         deckRefs[cat.key] = {
@@ -1343,13 +1436,84 @@
       });
 
       const dl = document.getElementById("drawerList");
-      dl.innerHTML = CATEGORIES.map(c =>
-        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}">${c.label}</a>`
+      dl.innerHTML = displayCats.map(c =>
+        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}">${c.isWishlist ? "&#9829; Wishlist" : c.label}</a>`
       ).join("");
+
+      updateVerticalStackLayout(0);
+
+      if (autoPlayCurrent) {
+        playCardInline(state.focusedDeckKey, state.activeIdx[state.focusedDeckKey] || 0);
+      }
+    }
+
+    function getActiveCatIndex() {
+      const idx = displayCats.findIndex(c => c.key === state.focusedDeckKey);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function updateVerticalStackLayout(dragOffset = 0, isDragging = false) {
+      const activeIdx = getActiveCatIndex();
+      const isMobile = window.innerWidth <= 640;
+      const stepY = isMobile ? 126 : 148;
+      const step2Y = isMobile ? 206 : 242;
+
+      displayCats.forEach((c, idx) => {
+        const ref = deckRefs[c.key];
+        if (!ref || !ref.sec) return;
+        const sec = ref.sec;
+        const vOff = (idx - activeIdx) + dragOffset;
+        const abs = Math.abs(vOff);
+
+        sec.classList.toggle("v-dragging", !!isDragging);
+        sec.classList.toggle("is-active-deck", idx === activeIdx && Math.abs(dragOffset) < 0.35);
+
+        if (abs > 2.35) {
+          sec.classList.add("v-hidden");
+          return;
+        }
+        sec.classList.remove("v-hidden");
+
+        let ty = 0;
+        if (abs <= 1) ty = vOff * stepY;
+        else ty = Math.sign(vOff) * (stepY + (abs - 1) * (step2Y - stepY));
+
+        const scale = Math.max(0.72, 1 - abs * 0.14);
+        const rotX = Math.max(-14, Math.min(14, vOff * -6.5));
+        const bright = abs < 0.05 ? 1 : Math.max(0.32, 0.72 - (abs - 1) * 0.20);
+        const op = abs < 0.05 ? 1 : Math.max(0.34, 0.78 - (abs - 1) * 0.24);
+        const z = abs < 0.45 ? 45 : Math.max(6, Math.round(32 - abs * 10));
+
+        sec.style.zIndex = String(z);
+        sec.style.transform = `translate(-50%, -50%) translate3d(0, ${ty}px, 0) scale(${scale}) rotateX(${rotX}deg)`;
+        sec.style.opacity = String(op);
+        sec.style.filter = `brightness(${bright})`;
+      });
+    }
+
+    function setActiveDeck(catKey) {
+      state.focusedDeckKey = catKey;
+      updateVerticalStackLayout(0, false);
+    }
+
+    function goToCategory(catKey, autoPlay = true) {
+      const target = displayCats.find(c => c.key === catKey);
+      if (!target) return;
+      state.focusedDeckKey = catKey;
+      updateVerticalStackLayout(0, false);
+      if (autoPlay) playCardInline(catKey, state.activeIdx[catKey] || 0);
+    }
+
+    function stepCategory(delta) {
+      const cur = getActiveCatIndex();
+      const next = Math.max(0, Math.min(displayCats.length - 1, cur + delta));
+      if (next !== cur) goToCategory(displayCats[next].key, true);
+      else updateVerticalStackLayout(0, false);
     }
 
     function updateDeckLayout(catKey) {
       const ref = deckRefs[catKey];
+      if (!ref) return;
       const activeIdx = state.activeIdx[catKey];
       const total = ref.cat.items.length;
 
@@ -1365,17 +1529,19 @@
         }
 
         const isFront = offset === 0;
+        const isPlayingHere = isFront && state.playingCard && state.playingCard.catKey === catKey && state.playingCard.idx === idx;
         const zIndex = isFront ? 30 : Math.max(5, 22 - abs * 6);
         const tx = offset * 44;
-        const sc = isFront ? 1 : Math.max(0.76, 1 - abs * 0.12);
+        const baseScale = isFront ? (isPlayingHere ? 1.055 : 1) : Math.max(0.76, 1 - abs * 0.12);
         const rot = offset * -1.5;
         const bright = isFront ? 1 : Math.max(0.38, 0.72 - (abs - 1) * 0.18);
         const op = isFront ? 1 : Math.max(0.62, 0.90 - (abs - 1) * 0.18);
 
         card.classList.remove("is-hidden");
         card.classList.toggle("is-front", isFront);
+        card.classList.toggle("is-playing", !!isPlayingHere);
         card.style.zIndex = String(zIndex);
-        card.style.transform = `translate(-50%, -50%) translate3d(${tx}%, 0, 0) scale(${sc}) rotateY(${rot}deg)`;
+        card.style.transform = `translate(-50%, -50%) translate3d(${tx}%, 0, 0) scale(${baseScale}) rotateY(${rot}deg)`;
         card.style.opacity = String(op);
         card.style.filter = `brightness(${bright})`;
       });
@@ -1393,9 +1559,14 @@
       document.querySelectorAll(".frame").forEach(card => {
         const cKey = card.dataset.cat;
         const cIdx = parseInt(card.dataset.idx, 10);
+        const vid = card.dataset.vid;
         if (cKey === keepCatKey && cIdx === keepIdx) return;
-        const ifr = card.querySelector("iframe.inline-iframe");
-        if (ifr) ifr.remove();
+
+        if (vid && wistiaHandles[vid]) {
+          try { wistiaHandles[vid].pause(); } catch (_) {}
+        }
+        const slot = card.querySelector(".wistia-slot");
+        if (slot && slot.firstChild) slot.innerHTML = "";
         card.classList.remove("is-playing");
       });
     }
@@ -1404,6 +1575,13 @@
       document.querySelectorAll(".mute-btn").forEach(btn => {
         btn.innerHTML = state.muted ? ICON_MUTED : ICON_SOUND;
         btn.setAttribute("aria-label", state.muted ? "Nyalakan suara" : "Bisukan suara");
+      });
+    }
+
+    function syncLikeButtons() {
+      document.querySelectorAll(".like-btn").forEach(btn => {
+        const id = btn.dataset.likeId;
+        btn.classList.toggle("liked", wishlistIds.includes(id));
       });
     }
 
@@ -1416,6 +1594,7 @@
       el._timer = setTimeout(() => el.classList.remove("show"), 420);
     }
 
+    // Strictly play ONLY 1 video via Wistia E-v1.js API (autoplay, NO loop, direct unmute without reload!)
     function playCardInline(catKey, idx) {
       const ref = deckRefs[catKey];
       if (!ref) return;
@@ -1424,19 +1603,44 @@
       if (!item || !card) return;
 
       stopAllExcept(catKey, idx);
-      state.playingCard = { catKey, idx };
-      card.classList.add("is-playing");
+      setActiveDeck(catKey);
+      state.playingCard = { catKey, idx, id: item.id };
+      updateDeckLayout(catKey);
 
-      let ifr = card.querySelector("iframe.inline-iframe");
-      const targetSrc = buildWistiaSrc(item.id, state.muted);
-      if (!ifr || ifr.getAttribute("src") !== targetSrc) {
-        if (ifr) ifr.remove();
-        ifr = document.createElement("iframe");
-        ifr.className = "inline-iframe";
-        ifr.src = targetSrc;
-        ifr.allow = "autoplay; fullscreen; picture-in-picture";
-        ifr.setAttribute("allowtransparency", "true");
-        card.appendChild(ifr);
+      const slot = card.querySelector(".wistia-slot");
+      if (!slot) return;
+
+      // Mount Wistia async embed once inside active card
+      if (!slot.querySelector(`.wistia_async_${item.id}`)) {
+        const el = document.createElement("div");
+        el.className = `wistia_embed wistia_async_${item.id} autoPlay=true endVideoBehavior=default playsinline=true muted=${state.muted ? "true" : "false"} silentAutoPlay=false controlsVisibleOnLoad=false playbar=false fullscreenButton=false smallPlayButton=false volumeControl=false settingsControl=false qualityControl=false seo=false videoFoam=false`;
+        el.style.width = "100%";
+        el.style.height = "100%";
+        slot.appendChild(el);
+
+        window._wq.push({
+          id: item.id,
+          onReady: function(video) {
+            wistiaHandles[item.id] = video;
+            // Ensure only the currently active card is actually playing
+            if (!state.playingCard || state.playingCard.id !== item.id || state.playingCard.catKey !== catKey) {
+              try { video.pause(); } catch (_) {}
+              return;
+            }
+            try {
+              if (state.muted) video.mute();
+              else { video.unmute(); video.volume(1); }
+              video.play();
+            } catch (_) {}
+          }
+        });
+      } else if (wistiaHandles[item.id]) {
+        const v = wistiaHandles[item.id];
+        try {
+          if (state.muted) v.mute();
+          else { v.unmute(); v.volume(1); }
+          v.play();
+        } catch (_) {}
       }
       syncMuteButtons();
     }
@@ -1444,32 +1648,65 @@
     function togglePlayPause(catKey, idx) {
       const ref = deckRefs[catKey];
       const card = ref.cards[idx];
-      if (!card) return;
+      const item = ref.cat.items[idx];
+      if (!card || !item) return;
+
       if (!state.playingCard || state.playingCard.catKey !== catKey || state.playingCard.idx !== idx) {
         playCardInline(catKey, idx);
         flashIcon(card, ICON_PLAY);
         return;
       }
-      const ifr = card.querySelector("iframe.inline-iframe");
-      if (ifr) {
-        ifr.remove();
-        card.classList.remove("is-playing");
-        flashIcon(card, ICON_PAUSE);
-      } else {
-        playCardInline(catKey, idx);
-        flashIcon(card, ICON_PLAY);
+      const v = wistiaHandles[item.id];
+      if (v) {
+        try {
+          if (v.state() === "playing") {
+            v.pause();
+            card.classList.remove("is-playing");
+            updateDeckLayout(catKey);
+            flashIcon(card, ICON_PAUSE);
+          } else {
+            if (!state.muted) { v.unmute(); v.volume(1); }
+            v.play();
+            card.classList.add("is-playing");
+            flashIcon(card, ICON_PLAY);
+          }
+        } catch (_) {}
       }
     }
 
+    // Direct API unmute/mute inside user gesture — works even in Instagram & Threads WebView!
     function toggleMute(catKey, idx) {
       state.muted = !state.muted;
       syncMuteButtons();
       const ref = deckRefs[catKey];
-      const card = ref.cards[idx];
-      if (!card) return;
-      const ifr = card.querySelector("iframe.inline-iframe");
-      if (ifr) ifr.remove();
-      playCardInline(catKey, idx);
+      const item = ref && ref.cat.items[idx];
+      if (!item) return;
+
+      const v = wistiaHandles[item.id];
+      if (v) {
+        try {
+          if (state.muted) {
+            v.mute();
+          } else {
+            v.unmute();
+            v.volume(1);
+            v.play();
+          }
+        } catch (_) {}
+      } else {
+        playCardInline(catKey, idx);
+      }
+    }
+
+    function toggleWishlist(id) {
+      const idx = wishlistIds.indexOf(id);
+      if (idx >= 0) wishlistIds.splice(idx, 1);
+      else wishlistIds.unshift(id);
+      saveWishlist();
+      syncLikeButtons();
+
+      // Rebuild decks cleanly so Wishlist deck appears/updates at the very top
+      buildDecks(true);
     }
 
     function goTo(catKey, idx, autoPlay = true) {
@@ -1477,22 +1714,22 @@
       if (!ref) return;
       const clamped = Math.max(0, Math.min(ref.cat.items.length - 1, idx));
       state.activeIdx[catKey] = clamped;
-      state.focusedDeckKey = catKey;
       updateDeckLayout(catKey);
       if (autoPlay) playCardInline(catKey, clamped);
     }
 
-    // Smooth GPU drag + flick velocity + tap distinction
+    // Max-responsiveness 60fps dual-axis swipe engine (Horizontal cards + Vertical 3D categories)
     let drag = null;
     let rafId = null;
 
     main.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".edge-chevron, .mute-btn")) return;
+      if (e.target.closest(".edge-chevron, .card-ctrl-btn")) return;
+      const sec = e.target.closest("[data-section-cat]");
       const deck = e.target.closest("[data-deck-cat]");
-      if (!deck) return;
       const card = e.target.closest(".frame");
       drag = {
-        catKey: deck.dataset.deckCat,
+        secCatKey: sec ? sec.dataset.sectionCat : state.focusedDeckKey,
+        catKey: deck ? deck.dataset.deckCat : state.focusedDeckKey,
         deck,
         card,
         pointerId: e.pointerId,
@@ -1503,7 +1740,7 @@
         dy: 0,
         axis: null
       };
-      try { deck.setPointerCapture(e.pointerId); } catch (_) {}
+      try { main.setPointerCapture(e.pointerId); } catch (_) {}
     });
 
     window.addEventListener("pointermove", (e) => {
@@ -1514,16 +1751,27 @@
       drag.dy = dy;
 
       if (!drag.axis) {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
         drag.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
       }
-      if (drag.axis !== "x") return;
       if (e.cancelable) e.preventDefault();
 
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         if (!drag) return;
+        if (drag.axis === "y") {
+          const curCat = getActiveCatIndex();
+          const maxCat = displayCats.length - 1;
+          const atEdge = (curCat === 0 && drag.dy > 0) || (curCat === maxCat && drag.dy < 0);
+          const effDy = atEdge ? drag.dy * 0.26 : drag.dy;
+          const frac = effDy / Math.max(160, window.innerHeight * 0.28);
+          updateVerticalStackLayout(frac, true);
+          return;
+        }
+
+        if (!drag.deck) return;
         const ref = deckRefs[drag.catKey];
+        if (!ref) return;
         const activeIdx = state.activeIdx[drag.catKey];
         const maxIdx = ref.cat.items.length - 1;
         const atEdge = (activeIdx === 0 && drag.dx > 0) || (activeIdx === maxIdx && drag.dx < 0);
@@ -1536,7 +1784,7 @@
           const abs = Math.abs(offset);
           const baseTx = offset * 44;
           const dragTx = offset === 0 ? pct * 0.78 : pct * 0.36;
-          const sc = offset === 0 ? Math.max(0.92, 1 - Math.abs(pct) * 0.0022) : Math.max(0.76, 1 - abs * 0.12);
+          const sc = offset === 0 ? Math.max(0.92, 1.03 - Math.abs(pct) * 0.0022) : Math.max(0.76, 1 - abs * 0.12);
           const rot = (offset * -1.5) + pct * 0.08;
           card.classList.add("dragging");
           card.style.transform = `translate(-50%, -50%) translate3d(${baseTx + dragTx}%, 0, 0) scale(${sc}) rotateY(${rot}deg)`;
@@ -1547,18 +1795,35 @@
     function finishDrag(e) {
       if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId)) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      const { catKey, dx, axis, card, startTime, deck } = drag;
+      const { catKey, secCatKey, dx, dy, axis, card, startTime } = drag;
       const elapsed = Math.max(1, performance.now() - startTime);
-      const velocity = dx / elapsed;
-      deckRefs[catKey].cards.forEach(c => c.classList.remove("dragging"));
-      try { deck.releasePointerCapture(drag.pointerId); } catch (_) {}
+      const vx = dx / elapsed;
+      const vy = dy / elapsed;
+      if (deckRefs[catKey]) deckRefs[catKey].cards.forEach(c => c.classList.remove("dragging"));
+      try { main.releasePointerCapture(drag.pointerId); } catch (_) {}
       drag = null;
 
+      if (axis === "y") {
+        if (dy < -36 || vy < -0.25) stepCategory(1);
+        else if (dy > 36 || vy > 0.25) stepCategory(-1);
+        else updateVerticalStackLayout(0, false);
+        return;
+      }
+
       if (axis === "x") {
+        if (catKey !== state.focusedDeckKey) {
+          goToCategory(catKey, false);
+        }
         const cur = state.activeIdx[catKey];
-        if (dx < -38 || velocity < -0.25) goTo(catKey, cur + 1, true);
-        else if (dx > 38 || velocity > 0.25) goTo(catKey, cur - 1, true);
+        if (dx < -38 || vx < -0.25) goTo(catKey, cur + 1, true);
+        else if (dx > 38 || vx > 0.25) goTo(catKey, cur - 1, true);
         else updateDeckLayout(catKey);
+        return;
+      }
+
+      // Tap on a peeking inactive category smoothly brings it to center
+      if (axis === null && secCatKey && secCatKey !== state.focusedDeckKey) {
+        goToCategory(secCatKey, true);
         return;
       }
 
@@ -1573,7 +1838,26 @@
     window.addEventListener("pointerup", finishDrag);
     window.addEventListener("pointercancel", finishDrag);
 
+    // Smooth mouse-wheel / trackpad vertical flip
+    let wheelLock = false;
+    main.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) < 12) return;
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      stepCategory(e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { wheelLock = false; }, 380);
+    }, { passive: false });
+
+    window.addEventListener("resize", () => updateVerticalStackLayout(0, false));
+
     main.addEventListener("click", (e) => {
+      const likeBtn = e.target.closest("[data-like-id]");
+      if (likeBtn) {
+        e.stopPropagation();
+        toggleWishlist(likeBtn.dataset.likeId);
+        return;
+      }
       const muteBtn = e.target.closest("[data-mute-btn]");
       if (muteBtn) {
         e.stopPropagation();
@@ -1596,6 +1880,8 @@
       const k = deck.dataset.deckCat;
       if (e.key === "ArrowRight") { e.preventDefault(); goTo(k, state.activeIdx[k] + 1, true); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(k, state.activeIdx[k] - 1, true); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); stepCategory(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); stepCategory(-1); }
       else if (e.key === " ") { e.preventDefault(); togglePlayPause(k, state.activeIdx[k]); }
     });
 
@@ -1606,16 +1892,16 @@
     drawer.addEventListener("click", (e) => {
       const jump = e.target.closest("[data-jump]");
       if (jump) {
+        e.preventDefault();
         const k = jump.dataset.jump;
         drawer.classList.remove("open");
-        state.focusedDeckKey = k;
-        setTimeout(() => playCardInline(k, state.activeIdx[k]), 250);
+        goToCategory(k, true);
         return;
       }
       if (e.target === drawer) drawer.classList.remove("open");
     });
 
-    // Needs Templates Drawer -> direct WhatsApp with prefilled message
+    // Needs Template Drawer ("mau bikin apa? bilang aja di sini")
     const NEEDS_TEMPLATES = [
       { label: "Video Properti", msg: "Halo Ade, saya ingin buat video Properti / Interior. Bisa info harga & estimasi?" },
       { label: "Iklan Otomotif", msg: "Halo Ade, saya ingin buat video iklan Otomotif. Bisa info harga & konsep?" },
@@ -1640,45 +1926,22 @@
       if (e.target === needsDrawer || e.target.closest(".need-chip")) needsDrawer.classList.remove("open");
     });
 
-    // Floating Price Note expand / collapse (non-closable)
+    // Floating Note — tap anywhere to expand, big red X to collapse (never permanently closed!)
     const fnoteEl = document.getElementById("fnote");
-    const fnoteToggleBtn = document.getElementById("fnoteToggle");
-    fnoteToggleBtn.addEventListener("click", () => {
-      const exp = fnoteEl.classList.toggle("expanded");
-      fnoteToggleBtn.textContent = exp ? "Ciutkan" : "Perlebar";
+    const fnoteCollapseX = document.getElementById("fnoteCollapseX");
+    fnoteEl.addEventListener("click", (e) => {
+      if (e.target.closest("a, #fnoteCollapseX")) return;
+      if (!fnoteEl.classList.contains("expanded")) {
+        fnoteEl.classList.add("expanded");
+      }
+    });
+    fnoteCollapseX.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fnoteEl.classList.remove("expanded");
     });
 
-    // Init & autoplay first card inline (muted, looped)
-    initDOM();
-    const firstCard = deckRefs[CATEGORIES[0].key] && deckRefs[CATEGORIES[0].key].cards[0];
-    if (firstCard) firstCard.classList.add("nudge-once");
-    playCardInline(CATEGORIES[0].key, 0);
-
-    // Auto-switch active playing video on scroll (AFTER initDOM!)
-    const visibleRatios = {};
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const k = entry.target.dataset.sectionCat;
-          visibleRatios[k] = entry.intersectionRatio;
-        });
-        let bestKey = null;
-        let bestRatio = 0.45;
-        Object.keys(visibleRatios).forEach(k => {
-          if (visibleRatios[k] > bestRatio) {
-            bestRatio = visibleRatios[k];
-            bestKey = k;
-          }
-        });
-        if (bestKey && bestKey !== state.focusedDeckKey) {
-          state.focusedDeckKey = bestKey;
-          playCardInline(bestKey, state.activeIdx[bestKey]);
-        }
-      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-      CATEGORIES.forEach(c => {
-        if (deckRefs[c.key] && deckRefs[c.key].sec) io.observe(deckRefs[c.key].sec);
-      });
-    }
+    // Start!
+    buildDecks(true);
   </script>
 </body>
 </html>
