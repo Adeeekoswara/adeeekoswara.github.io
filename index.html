@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ade Koswara — Swipe Deck Portfolio</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #f3f4f6;
+      --muted: rgba(229, 231, 235, 0.58);
+      --divider: rgba(255, 255, 255, 0.10);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 120px;
+    }
+
+    /* Header */
+    .site-head {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--divider);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .archive-link {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #e5e7eb;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .archive-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Main */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .stack-section {
+      padding: 26px 0 28px;
+      border-bottom: 1px solid var(--divider);
+      overflow: hidden;
+    }
+    .stack-section:last-of-type { border-bottom: none; }
+    .stack-head {
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .capsule-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .capsule {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+    .count-badge {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .view-all {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .view-all:hover { color: #fff; }
+
+    /* Horizontal Stacked Swipe Deck */
+    .hdeck-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      height: 360px;
+      margin: 0 auto;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      perspective: 1100px;
+      overflow: visible;
+    }
+    .hdeck-viewport:active { cursor: grabbing; }
+    @media (max-width: 640px) {
+      .hdeck-viewport { height: 228px; }
+    }
+
+    /* Portrait 9:16 vertical deck variant */
+    .hdeck-viewport.portrait {
+      height: 452px;
+      max-width: 560px;
+    }
+    .hdeck-viewport.portrait .frame {
+      width: 232px;
+      aspect-ratio: 9 / 16;
+    }
+    @media (max-width: 640px) {
+      .hdeck-viewport.portrait { height: 404px; }
+      .hdeck-viewport.portrait .frame { width: 208px; }
+    }
+
+    /* 3D Liquid Glass Bevel Card */
+    .frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 72%;
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #08080a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 46px rgba(0, 0, 0, 0.85);
+      will-change: transform, opacity;
+      transform: translate(-50%, -50%) translate3d(0, 0, 0);
+      transition:
+        transform 0.46s var(--ease),
+        opacity 0.36s var(--ease),
+        filter 0.36s var(--ease),
+        border-color 0.28s var(--ease),
+        box-shadow 0.36s var(--ease);
+    }
+    @media (max-width: 640px) {
+      .frame {
+        width: 82%;
+        border-radius: 18px;
+      }
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0.02) 100%);
+    }
+    .frame.dragging { transition: none !important; }
+    .frame.is-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden;
+    }
+    .frame.is-front {
+      border-color: rgba(255, 255, 255, 0.44);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 26px 64px rgba(0, 0, 0, 0.96);
+    }
+
+    .frame img.poster,
+    .frame video.inline-video,
+    .frame iframe.inline-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
+      background: #000;
+    }
+    .frame img.poster {
+      z-index: 1;
+      pointer-events: none;
+    }
+    .frame video.inline-video,
+    .frame iframe.inline-iframe {
+      z-index: 2;
+    }
+    .frame iframe.inline-iframe {
+      pointer-events: none;
+    }
+    .frame.interactive-iframe iframe.inline-iframe {
+      pointer-events: auto;
+    }
+
+    /* Full-card swipe & tap surface (allows dragging even while video is playing!) */
+    .card-gesture-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      cursor: grab;
+      background: transparent;
+    }
+    .card-gesture-layer:active { cursor: grabbing; }
+
+    /* Minimal Corner Sound Toggle (only on front card) */
+    .mute-btn {
+      position: absolute;
+      right: 11px;
+      bottom: 11px;
+      z-index: 8;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(8, 8, 12, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+    }
+    .frame.is-front .mute-btn { display: inline-flex; }
+    .mute-btn:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.06); }
+    .mute-btn:active { transform: scale(0.94); }
+
+    /* Subtle Tap Flash Indicator (Pause/Play feedback) */
+    .tap-flash {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 7;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.76);
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+    }
+    .tap-flash.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Ultra-thin silver inline progress bar at bottom edge */
+    .card-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .frame.is-front.is-playing .card-progress { opacity: 1; }
+    .card-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      transition: width 0.12s linear;
+    }
+
+    /* One-shot subtle cue animation */
+    @keyframes peekNudge {
+      0%   { transform: translate(-50%, -50%) translate3d(0%, 0, 0) scale(1); }
+      32%  { transform: translate(-50%, -50%) translate3d(-9%, 0, 0) scale(0.985) rotateY(2deg); }
+      62%  { transform: translate(-50%, -50%) translate3d(2.5%, 0, 0) scale(1); }
+      100% { transform: translate(-50%, -50%) translate3d(0%, 0, 0) scale(1); }
+    }
+    .frame.nudge-once {
+      animation: peekNudge 0.95s var(--ease) 1;
+    }
+
+    /* Micro Glass Edge Chevrons */
+    .edge-chevron {
+      position: absolute;
+      top: 50%;
+      z-index: 40;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 12, 16, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: opacity 0.28s var(--ease), background 0.2s;
+    }
+    .edge-chevron:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .edge-chevron.prev { left: 10px; }
+    .edge-chevron.next { right: 10px; }
+    .edge-chevron.hidden { opacity: 0; pointer-events: none; }
+
+    /* Sliding Silver Progress Bar Pill */
+    .slide-pill-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 0 20px;
+    }
+    .slide-track {
+      position: relative;
+      width: 126px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .slide-thumb {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: 99px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+      transition: transform 0.4s var(--ease);
+    }
+    .slide-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+    }
+    .swipe-hint {
+      font-size: 10.5px;
+      color: rgba(229, 231, 235, 0.46);
+      text-align: center;
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+      transition: opacity 0.4s var(--ease);
+    }
+    .swipe-hint.fade-out { opacity: 0; pointer-events: none; }
+
+    /* Bottom Dock */
+    .dock {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 430px;
+      background: rgba(14, 14, 18, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 8px 6px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 900;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    }
+    .dock-left {
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dock-icons { display: flex; align-items: center; gap: 6px; }
+    .dock-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dock-circle:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.06); }
+    .dock-circle svg { fill: none !important; stroke: currentColor !important; }
+
+    /* Category Drawer */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 18px;
+    }
+    .drawer.open { display: flex; }
+    .drawer-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(14, 14, 18, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drawer-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 13px;
+      border-radius: 14px;
+      color: #f3f4f6;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
+    }
+    .drawer-item:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Centered Draggable Floating Note #fnote */
+    #fnote {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      max-width: 248px;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: #e5e7eb;
+      background: rgba(16, 16, 20, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 14px;
+      padding: 6px 12px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.78);
+      text-align: center;
+    }
+    #fnote:active { cursor: grabbing; }
+    #fnote.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-head">
+    <a class="brand" href="#top">ADEEEKOSWARA</a>
+    <div class="head-actions">
+      <a class="archive-link" href="https://adeeekoswara.blogspot.com/" target="_blank" rel="noopener">Arsip 400+ →</a>
+    </div>
+  </header>
+
+  <div id="fnote" class="collapsed" title="Geser untuk memindahkan · Klik untuk buka/tutup">
+    74 video Wistia · 9 kategori. Geser kartu untuk pindah — hanya 1 yang play &amp; loop.
+  </div>
+
+  <main id="top"></main>
+
+  <!-- Bottom Dock -->
+  <nav class="dock" aria-label="Navigasi utama">
+    <button class="dock-left" id="openDrawer" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>
+      Kategori
+    </button>
+    <div class="dock-icons">
+      <a class="dock-circle" href="https://www.instagram.com/adeeekoswara/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>
+      </a>
+      <a class="dock-circle" href="https://wa.me/6281224937647" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Category Drawer -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <span>Pilih Kategori</span>
+        <button class="drawer-close" id="closeDrawer" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="drawer-list" id="drawerList"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================================================================
+       DATA VIDEO WISTIA — TINGGAL TEMPEL ID WISTIA
+       - Format: { type: "wistia", id: "MEDIA_ID", poster: "URL_THUMB" }
+       ================================================================ */
+    const CATEGORIES = [
+  {
+    "key": "property",
+    "label": "Property",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "c5cb0yldot",
+        "poster": "https://embed-ssl.wistia.com/deliveries/8df57e01a06af4ee9d488876bc00dcec04b1e3f7.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "3kv3honnz4",
+        "poster": "https://embed-ssl.wistia.com/deliveries/6644e11494066c2120916bda3a1fbd348321d99a.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "o3tbyjlo56",
+        "poster": "https://embed-ssl.wistia.com/deliveries/c1fd78152c11d5ebb57086f2cab09cb00dff520d.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "ewh5t3tmcs",
+        "poster": "https://embed-ssl.wistia.com/deliveries/60eca3555fb2e53fa0f1873a450938b23d7f3f30.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "b4awqunyq3",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f7fd3e0f7092307aac05dca594eb8019e6d616e8.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "fi2weizg9i",
+        "poster": "https://embed-ssl.wistia.com/deliveries/42a5afe350fc6b5cc82004b4d72b52b8c40f8c25.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "4zwnp82de6",
+        "poster": "https://embed-ssl.wistia.com/deliveries/94e5013cb5c48f7d00c0832f9e02e35c4e925c3b.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "mdq29afpud",
+        "poster": "https://embed-ssl.wistia.com/deliveries/fc29e824f2a1d245103415a4d61663d024969ea7.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "h603837vq5",
+        "poster": "https://embed-ssl.wistia.com/deliveries/42587998e0eb2ef31b1d16492b5f5f0211b76536.jpg?image_crop_resized=720x1280"
+      }
+    ]
+  },
+  {
+    "key": "otomotif",
+    "label": "Otomotif",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "z9ggy7waq0",
+        "poster": "https://embed-ssl.wistia.com/deliveries/ad99b23ea4ec693ac48208ed2c03b7ccca41affb.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "aqb43iinm9",
+        "poster": "https://embed-ssl.wistia.com/deliveries/5627e08e72dd4ed30aa0baec8fe671a06f4be530.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "2laglse6lc",
+        "poster": "https://embed-ssl.wistia.com/deliveries/45662702e622d068114b672708b76abf61ce952a.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "j77kkgdroc",
+        "poster": "https://embed-ssl.wistia.com/deliveries/32ac410b4ce08bc8c27de282b749832a14f97453.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "akephicp8o",
+        "poster": "https://embed-ssl.wistia.com/deliveries/960d27363cef5154f3bc0aabd91ecec34ad08ba2.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "6ev6fhmjlj",
+        "poster": "https://embed-ssl.wistia.com/deliveries/6f29ffdaa1f723b6c745d3de7bfa5693e3f725bc.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "orisxbvfcm",
+        "poster": "https://embed-ssl.wistia.com/deliveries/062240e386e59027e73fea68691017670b65081d.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "36xcw26d3f",
+        "poster": "https://embed-ssl.wistia.com/deliveries/fe024a53d8cd9f07ed02b33dc92b574bd297cefa.jpg?image_crop_resized=720x1280"
+      }
+    ]
+  },
+  {
+    "key": "umkm",
+    "label": "UMKM",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "1m9st74uel",
+        "poster": "https://embed-ssl.wistia.com/deliveries/53486cab62ec34e919f5b2051d99c06f3c216c77.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "krlnmiadtr",
+        "poster": "https://embed-ssl.wistia.com/deliveries/ab5cd9c0f0812e2dde46e0cb3f391fe43f68d22b.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "lr6jd670ze",
+        "poster": "https://embed-ssl.wistia.com/deliveries/b3c146d2f596deac9bfde25f915d400231aa6046.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "n3an9fw0jm",
+        "poster": "https://embed-ssl.wistia.com/deliveries/5cf6aeeb4d3390fa70fda49ee548473b21a3da3c.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "x8czzmoz6s",
+        "poster": "https://embed-ssl.wistia.com/deliveries/5a5cb6ae6e01b46cca740fc5757bb08275ec4687.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "gv7q0yvi64",
+        "poster": "https://embed-ssl.wistia.com/deliveries/5ca4de9851919b51b415f136eaff53ce8cd01efd.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "ictfi0ikcw",
+        "poster": "https://embed-ssl.wistia.com/deliveries/1f4a79a0ff757821fa1f2cd07ae60838d1a37097.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "x3z30jpc84",
+        "poster": "https://embed-ssl.wistia.com/deliveries/96debf232d94250a24d70bd487ee3926953514c3.jpg?image_crop_resized=720x1280"
+      }
+    ]
+  },
+  {
+    "key": "drama",
+    "label": "Drama",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "y5u1ubrca2",
+        "poster": "https://embed-ssl.wistia.com/deliveries/7c536a73a34b64564651b3d0fedb42993ad7f5c9.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "0t1uqx5np7",
+        "poster": "https://embed-ssl.wistia.com/deliveries/d5269fac1b7fb77c4251572555b642566d8dd3a5.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "hy55vug2q2",
+        "poster": "https://embed-ssl.wistia.com/deliveries/7a2ed48ab5842c5357e3137aa7a007660989fbdd.jpg?image_crop_resized=960x720"
+      },
+      {
+        "type": "wistia",
+        "id": "os5f3cp2f2",
+        "poster": "https://embed-ssl.wistia.com/deliveries/d603695c9dc62b8f4003dc012bc762bec8e9df68.jpg?image_crop_resized=960x540"
+      },
+      {
+        "type": "wistia",
+        "id": "6gu10f5jij",
+        "poster": "https://embed-ssl.wistia.com/deliveries/3b7fc79ea336f9ee233c777c985fdfd1fd2b2473.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "b61zn6epxc",
+        "poster": "https://embed-ssl.wistia.com/deliveries/b87e10f9fbef91aa664f3955098ca0e2da65c2b2.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "131duu92j5",
+        "poster": "https://embed-ssl.wistia.com/deliveries/3287f2daa16ba2aac72c23a66f60e3ffa2f64483.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "8dgd0uh0is",
+        "poster": "https://embed-ssl.wistia.com/deliveries/a10c5d7a2ac15c92a2d5d794d0b321397af7a53e.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "3fkmysvbnu",
+        "poster": "https://embed-ssl.wistia.com/deliveries/86700f7a8daf24fff43fe9c0fa11f8c673afb157.jpg?image_crop_resized=960x720"
+      },
+      {
+        "type": "wistia",
+        "id": "bzwy3kvtx7",
+        "poster": "https://embed-ssl.wistia.com/deliveries/3257423736aed78cd5b74a5ecd2ee2a929994e6c.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "t6lflgerwe",
+        "poster": "https://embed-ssl.wistia.com/deliveries/865e40c7062778845206ef1df820634f12dea4f9.jpg?image_crop_resized=720x960"
+      },
+      {
+        "type": "wistia",
+        "id": "wkoy6fwdtp",
+        "poster": "https://embed-ssl.wistia.com/deliveries/306d959ef8cf072fd8e40c6b4bde1790288af013.jpg?image_crop_resized=960x720"
+      },
+      {
+        "type": "wistia",
+        "id": "yoxxgtp36q",
+        "poster": "https://embed-ssl.wistia.com/deliveries/05048833b3fa58aeb40d87edaa25d6c643b63910.jpg?image_crop_resized=960x540"
+      },
+      {
+        "type": "wistia",
+        "id": "njdo2k6akh",
+        "poster": "https://embed-ssl.wistia.com/deliveries/ad96bdbbaa60747b80827c32fb09543e677b33a6.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "z7cvbbbge6",
+        "poster": "https://embed-ssl.wistia.com/deliveries/6e2eed926574a17f8f1664fdd8e10faa39f158bc.jpg?image_crop_resized=960x720"
+      }
+    ]
+  },
+  {
+    "key": "ilustrasi",
+    "label": "Ilustrasi",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "1p2tfbbc2x",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=640x360"
+      },
+      {
+        "type": "wistia",
+        "id": "mf8dzvxpsc",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=640x360"
+      },
+      {
+        "type": "wistia",
+        "id": "xwiiuoncox",
+        "poster": "https://embed-ssl.wistia.com/deliveries/ad42ae32734c3e45fd44a2116f89c55b04315a78.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "c0041khd1j",
+        "poster": "https://embed-ssl.wistia.com/deliveries/ede97a6d9203965b7a183d30f3440e1ca02e97bd.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "h5yavc4yno",
+        "poster": "https://embed-ssl.wistia.com/deliveries/ff279595438046afb75b2fc5b2a0ea36a86b4c9b.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "6ztulju4og",
+        "poster": "https://embed-ssl.wistia.com/deliveries/7d719bb61d8c61fbb55bcc09649fc5f524f09051.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "mrgjwhugb9",
+        "poster": "https://embed-ssl.wistia.com/deliveries/db9b107a59cc2067e53a141496bf5c2f32b1a911.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "4494o7evfz",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f7f1b8df728edf0ea22f806605a20a1f1cd1ea9d.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "c348cj1yi3",
+        "poster": "https://embed-ssl.wistia.com/deliveries/347d6b960bf9b8d2db344e808638f71cbd12b074.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "2kwd22tyme",
+        "poster": "https://embed-ssl.wistia.com/deliveries/22074cd5ec6b6c485a769621385356fd3df381bf.jpg?image_crop_resized=720x1280"
+      }
+    ]
+  },
+  {
+    "key": "lifestyle",
+    "label": "Lifestyle",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "6ze5abfosn",
+        "poster": "https://embed-ssl.wistia.com/deliveries/0d19e09d3760eb27020b096d7e42fad34ab53fbd.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "dmj637h4xb",
+        "poster": "https://embed-ssl.wistia.com/deliveries/b3b8a8c0a25aa0e9b5bdf0f776d13e35ce4ccf24.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "h10qi6305j",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=640x360"
+      },
+      {
+        "type": "wistia",
+        "id": "yqtz0uh8f4",
+        "poster": "https://embed-ssl.wistia.com/deliveries/2096f9718f2b64edb7c24727a37545de3212ae85.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "98vw3te6ez",
+        "poster": "https://embed-ssl.wistia.com/deliveries/46b060578da050b4f6aa1a7594bcb6989c7022ca.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "2c8arzrmtw",
+        "poster": "https://embed-ssl.wistia.com/deliveries/e8754d2dbe9b0b640491504ee6a5f9903cd3ae93.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "75h7dg0vcs",
+        "poster": "https://embed-ssl.wistia.com/deliveries/32d1162b2509ea01029faf33a29eb334c0853fa4.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "36ud0739i5",
+        "poster": "https://embed-ssl.wistia.com/deliveries/1a8a4e6aeb2fde59a8befb55a4ab96fca61619c7.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "yht6sq76ij",
+        "poster": "https://embed-ssl.wistia.com/deliveries/7d9b6d648a815d071c39feeffdf58c9ab02e01a6.jpg?image_crop_resized=720x1280"
+      }
+    ]
+  },
+  {
+    "key": "sport",
+    "label": "Sport",
+    "portrait": true,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "47qj8sm2z5",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=640x360"
+      },
+      {
+        "type": "wistia",
+        "id": "d4w5rbc9uq",
+        "poster": "https://embed-ssl.wistia.com/deliveries/d00250f5d4a51216d07b3b79d336b1de2e431228.jpg?image_crop_resized=960x540"
+      },
+      {
+        "type": "wistia",
+        "id": "jlgamgcclv",
+        "poster": "https://embed-ssl.wistia.com/deliveries/610ac43b24a93779de833845cf8d5c946d8c136d.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "vf7pp2msds",
+        "poster": "https://embed-ssl.wistia.com/deliveries/faf4fb5b9fac0c088bf471732b06c9c127dd3705.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "c3cancsaxd",
+        "poster": "https://embed-ssl.wistia.com/deliveries/a49d94c3e4af4df6ab88535b4dfe3fcb2de8d123.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "znpj8sqw90",
+        "poster": "https://embed-ssl.wistia.com/deliveries/5590eca9c7c291b3ad10f203b08a6eb25cd7734f.jpg?image_crop_resized=720x1280"
+      }
+    ]
+  },
+  {
+    "key": "animation",
+    "label": "Animation",
+    "portrait": false,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "q2sc6a36js",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=640x360"
+      },
+      {
+        "type": "wistia",
+        "id": "iy4b1sxpoi",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=640x360"
+      },
+      {
+        "type": "wistia",
+        "id": "j39zetvhr0",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f9ff484658047e2abec69bc5d2755347810b48a9.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "84h6svamw0",
+        "poster": "https://embed-ssl.wistia.com/deliveries/6863c7cdd08620144c317a8304806f497ae9f6f7.jpg?image_crop_resized=720x1280"
+      },
+      {
+        "type": "wistia",
+        "id": "yl2bqb8gp8",
+        "poster": "https://embed-ssl.wistia.com/deliveries/81b905282884ff52024d78670cc0074c712940c4.jpg?image_crop_resized=960x540"
+      }
+    ]
+  },
+  {
+    "key": "music",
+    "label": "Music",
+    "portrait": false,
+    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
+    "items": [
+      {
+        "type": "wistia",
+        "id": "rwgl362h04",
+        "poster": "https://embed-ssl.wistia.com/deliveries/8e7f53e57ee9f4c2b86cbcb39fed7ece7539ced9.jpg?image_crop_resized=960x540"
+      },
+      {
+        "type": "wistia",
+        "id": "khh14wheb8",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f46c5410f727ac02696c2f35dcf3731c004c5634.jpg?image_crop_resized=960x540"
+      },
+      {
+        "type": "wistia",
+        "id": "buu2izc8ih",
+        "poster": "https://embed-ssl.wistia.com/deliveries/f9936cc491169029299be4628ce1ec277004304b.jpg?image_crop_resized=960x540"
+      },
+      {
+        "type": "wistia",
+        "id": "k5x0qq3frk",
+        "poster": "https://embed-ssl.wistia.com/deliveries/3dca8c99f9e55e8be3f68413a32a809562c02ecb.jpg?image_crop_resized=960x540"
+      }
+    ]
+  }
+];
+
+    const ICON_MUTED = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+    const ICON_SOUND = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+    const ICON_PAUSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+
+    const state = {
+      activeIdx: {},
+      muted: true,
+      playingCard: null, // { catKey, idx } — STRICTLY 1 active video globally
+      pausedByUser: false,
+      hasSwiped: false,
+      focusedDeckKey: CATEGORIES[0].key
+    };
+    CATEGORIES.forEach(c => { state.activeIdx[c.key] = 0; });
+
+    const deckRefs = {};
+    const main = document.getElementById("top");
+
+    function buildWistiaSrc(id, muted) {
+      const params = [
+        "autoPlay=true",
+        "endVideoBehavior=loop",
+        "playsinline=true",
+        "silentAutoPlay=allow",
+        `muted=${muted ? "true" : "false"}`,
+        "controlsVisibleOnLoad=false",
+        "playbar=false",
+        "fullscreenButton=false",
+        "smallPlayButton=false",
+        "volumeControl=false",
+        "settingsControl=false",
+        "qualityControl=false",
+        "seo=false"
+      ].join("&");
+      return `https://fast.wistia.net/embed/iframe/${id}?${params}`;
+    }
+
+    // Build all decks ONCE (zero DOM wipe on swipe = pure 60fps)
+    function initDOM() {
+      main.innerHTML = CATEGORIES.map((cat, catIndex) => {
+        const cardsHtml = cat.items.map((item, idx) => `
+          <div class="frame" data-cat="${cat.key}" data-idx="${idx}">
+            <img class="poster" src="${item.poster || ""}" alt="" loading="${catIndex === 0 && idx < 2 ? "eager" : "lazy"}" draggable="false" />
+            <div class="card-gesture-layer" data-gesture-cat="${cat.key}" data-gesture-idx="${idx}"></div>
+            <div class="tap-flash" aria-hidden="true"></div>
+            <button class="mute-btn" type="button" data-mute-btn="1" aria-label="Suara">${ICON_MUTED}</button>
+            <div class="card-progress"><div class="card-progress-fill"></div></div>
+          </div>
+        `).join("");
+
+        return `
+          <section class="stack-section" id="sec-${cat.key}" data-section-cat="${cat.key}">
+            <div class="stack-head">
+              <div class="capsule-wrap">
+                <span class="capsule">${cat.label}</span>
+                <span class="count-badge">${cat.items.length} video</span>
+              </div>
+              <a class="view-all" href="${cat.viewAllUrl}" target="_blank" rel="noopener">View All →</a>
+            </div>
+            <div class="hdeck-viewport ${cat.portrait ? "portrait" : ""}" data-deck-cat="${cat.key}" tabindex="0" aria-label="Deck ${cat.label}">
+              <button class="edge-chevron prev" data-chev-cat="${cat.key}" data-chev-dir="-1" type="button" aria-label="Sebelumnya">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              ${cardsHtml}
+              <button class="edge-chevron next" data-chev-cat="${cat.key}" data-chev-dir="1" type="button" aria-label="Berikutnya">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div class="slide-pill-wrap">
+              <div class="slide-track"><div class="slide-thumb"></div></div>
+              <span class="slide-label">1 / ${cat.items.length}</span>
+            </div>
+            <div class="swipe-hint">← geser kartu · ketuk untuk play/pause →</div>
+          </section>
+        `;
+      }).join("");
+
+      CATEGORIES.forEach(cat => {
+        const sec = document.getElementById(`sec-${cat.key}`);
+        const deck = sec.querySelector(".hdeck-viewport");
+        deckRefs[cat.key] = {
+          cat,
+          sec,
+          deck,
+          cards: Array.from(deck.querySelectorAll(".frame")),
+          prevBtn: deck.querySelector(".edge-chevron.prev"),
+          nextBtn: deck.querySelector(".edge-chevron.next"),
+          thumb: sec.querySelector(".slide-thumb"),
+          label: sec.querySelector(".slide-label"),
+          hint: sec.querySelector(".swipe-hint")
+        };
+        updateDeckLayout(cat.key);
+      });
+
+      const dl = document.getElementById("drawerList");
+      dl.innerHTML = CATEGORIES.map(c =>
+        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}"><span>${c.label}</span><span>${c.items.length}</span></a>`
+      ).join("") + `<a class="drawer-item" href="https://adeeekoswara.blogspot.com/" target="_blank" rel="noopener"><span>Arsip Lengkap Blogger</span><span>400+ →</span></a>`;
+    }
+
+    function updateDeckLayout(catKey) {
+      const ref = deckRefs[catKey];
+      const activeIdx = state.activeIdx[catKey];
+      const total = ref.cat.items.length;
+
+      ref.cards.forEach((card, idx) => {
+        const offset = idx - activeIdx;
+        const abs = Math.abs(offset);
+        card.dataset.offset = String(offset);
+
+        if (abs > 2) {
+          card.classList.add("is-hidden");
+          card.classList.remove("is-front");
+          return;
+        }
+
+        const isFront = offset === 0;
+        const zIndex = isFront ? 30 : Math.max(5, 22 - abs * 6);
+        const tx = offset * 44;
+        const sc = isFront ? 1 : Math.max(0.76, 1 - abs * 0.12);
+        const rot = offset * -1.5;
+        const bright = isFront ? 1 : Math.max(0.32, 0.64 - (abs - 1) * 0.2);
+        const op = isFront ? 1 : Math.max(0.55, 0.88 - (abs - 1) * 0.22);
+
+        card.classList.remove("is-hidden");
+        card.classList.toggle("is-front", isFront);
+        card.style.zIndex = String(zIndex);
+        card.style.transform = `translate(-50%, -50%) translate3d(${tx}%, 0, 0) scale(${sc}) rotateY(${rot}deg)`;
+        card.style.opacity = String(op);
+        card.style.filter = `brightness(${bright})`;
+      });
+
+      ref.prevBtn.classList.toggle("hidden", activeIdx <= 0);
+      ref.nextBtn.classList.toggle("hidden", activeIdx >= total - 1);
+
+      const thumbW = Math.max(12, 100 / total);
+      const maxShift = total > 1 ? ((activeIdx / (total - 1)) * (100 - thumbW)) : 0;
+      ref.thumb.style.width = `${thumbW}%`;
+      ref.thumb.style.transform = `translateX(${maxShift * (100 / thumbW)}%)`;
+      ref.label.textContent = `${activeIdx + 1} / ${total}`;
+      ref.hint.classList.toggle("fade-out", state.hasSwiped);
+    }
+
+    // Stop ALL media everywhere except optional target card
+    function stopAllExcept(keepCatKey, keepIdx) {
+      document.querySelectorAll(".frame").forEach(card => {
+        const cKey = card.dataset.cat;
+        const cIdx = parseInt(card.dataset.idx, 10);
+        if (cKey === keepCatKey && cIdx === keepIdx) return;
+
+        const vid = card.querySelector("video.inline-video");
+        if (vid) {
+          vid.pause();
+          vid.removeAttribute("src");
+          vid.load();
+          vid.remove();
+        }
+        const ifr = card.querySelector("iframe.inline-iframe");
+        if (ifr) ifr.remove();
+
+        const bar = card.querySelector(".card-progress-fill");
+        if (bar) bar.style.width = "0%";
+        card.classList.remove("is-playing");
+      });
+    }
+
+    function syncMuteButtons() {
+      document.querySelectorAll(".mute-btn").forEach(btn => {
+        btn.innerHTML = state.muted ? ICON_MUTED : ICON_SOUND;
+        btn.setAttribute("aria-label", state.muted ? "Nyalakan suara" : "Bisukan suara");
+      });
+    }
+
+    function flashIcon(card, html) {
+      const el = card.querySelector(".tap-flash");
+      if (!el) return;
+      el.innerHTML = html;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 420);
+    }
+
+    // Strictly play ONLY 1 video inline + loop
+    function playCardInline(catKey, idx) {
+      const ref = deckRefs[catKey];
+      if (!ref) return;
+      const item = ref.cat.items[idx];
+      const card = ref.cards[idx];
+      if (!item || !card) return;
+
+      stopAllExcept(catKey, idx);
+      state.playingCard = { catKey, idx };
+      state.pausedByUser = false;
+      card.classList.add("is-playing");
+
+      if (item.type === "mp4") {
+        let vid = card.querySelector("video.inline-video");
+        if (!vid) {
+          vid = document.createElement("video");
+          vid.className = "inline-video";
+          vid.src = item.src;
+          vid.poster = item.poster || "";
+          vid.loop = true;
+          vid.playsInline = true;
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("webkit-playsinline", "");
+          vid.preload = "auto";
+          vid.muted = state.muted;
+          vid.addEventListener("timeupdate", () => {
+            if (!vid.duration) return;
+            const bar = card.querySelector(".card-progress-fill");
+            if (bar) bar.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
+          });
+          card.appendChild(vid);
+        } else {
+          vid.muted = state.muted;
+        }
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else if (item.type === "wistia") {
+        let ifr = card.querySelector("iframe.inline-iframe");
+        const targetSrc = buildWistiaSrc(item.id, state.muted);
+        if (!ifr || ifr.getAttribute("src") !== targetSrc) {
+          if (ifr) ifr.remove();
+          ifr = document.createElement("iframe");
+          ifr.className = "inline-iframe";
+          ifr.src = targetSrc;
+          ifr.allow = "autoplay; fullscreen; picture-in-picture";
+          ifr.setAttribute("allowtransparency", "true");
+          card.appendChild(ifr);
+        }
+      }
+      syncMuteButtons();
+    }
+
+    function togglePlayPause(catKey, idx) {
+      const ref = deckRefs[catKey];
+      const card = ref.cards[idx];
+      const item = ref.cat.items[idx];
+      if (!card || !item) return;
+
+      // If another card was playing, switch strictly to this one
+      if (!state.playingCard || state.playingCard.catKey !== catKey || state.playingCard.idx !== idx) {
+        playCardInline(catKey, idx);
+        flashIcon(card, ICON_PLAY);
+        return;
+      }
+
+      if (item.type === "mp4") {
+        const vid = card.querySelector("video.inline-video");
+        if (!vid) {
+          playCardInline(catKey, idx);
+          flashIcon(card, ICON_PLAY);
+          return;
+        }
+        if (vid.paused) {
+          vid.play().catch(() => {});
+          state.pausedByUser = false;
+          card.classList.add("is-playing");
+          flashIcon(card, ICON_PLAY);
+        } else {
+          vid.pause();
+          state.pausedByUser = true;
+          card.classList.remove("is-playing");
+          flashIcon(card, ICON_PAUSE);
+        }
+      } else if (item.type === "wistia") {
+        const ifr = card.querySelector("iframe.inline-iframe");
+        if (ifr) {
+          ifr.remove();
+          state.pausedByUser = true;
+          card.classList.remove("is-playing");
+          flashIcon(card, ICON_PAUSE);
+        } else {
+          playCardInline(catKey, idx);
+          flashIcon(card, ICON_PLAY);
+        }
+      }
+    }
+
+    function toggleMute(catKey, idx) {
+      state.muted = !state.muted;
+      syncMuteButtons();
+      const ref = deckRefs[catKey];
+      const card = ref.cards[idx];
+      const item = ref.cat.items[idx];
+      if (!card || !item) return;
+
+      // Ensure only this card plays when user toggles sound
+      if (item.type === "mp4") {
+        const vid = card.querySelector("video.inline-video");
+        if (vid) {
+          vid.muted = state.muted;
+          if (vid.paused) vid.play().catch(() => {});
+        } else {
+          playCardInline(catKey, idx);
+        }
+      } else if (item.type === "wistia") {
+        // Reload Wistia inline iframe cleanly with new muted state
+        const ifr = card.querySelector("iframe.inline-iframe");
+        if (ifr) ifr.remove();
+        playCardInline(catKey, idx);
+      }
+    }
+
+    function goTo(catKey, idx, autoPlay = true) {
+      const ref = deckRefs[catKey];
+      if (!ref) return;
+      const clamped = Math.max(0, Math.min(ref.cat.items.length - 1, idx));
+      state.activeIdx[catKey] = clamped;
+      state.hasSwiped = true;
+      state.focusedDeckKey = catKey;
+      updateDeckLayout(catKey);
+      if (autoPlay) playCardInline(catKey, clamped);
+    }
+
+    // Smooth GPU drag + flick velocity + tap distinction
+    let drag = null;
+    let rafId = null;
+
+    main.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".edge-chevron, .mute-btn")) return;
+      const deck = e.target.closest("[data-deck-cat]");
+      if (!deck) return;
+      const card = e.target.closest(".frame");
+      drag = {
+        catKey: deck.dataset.deckCat,
+        deck,
+        card,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        startTime: performance.now(),
+        dx: 0,
+        dy: 0,
+        axis: null
+      };
+      try { deck.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      drag.dx = dx;
+      drag.dy = dy;
+
+      if (!drag.axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        drag.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      }
+      if (drag.axis !== "x") return;
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!drag) return;
+        const pct = (drag.dx / Math.max(1, drag.deck.clientWidth)) * 100;
+        const ref = deckRefs[drag.catKey];
+        const activeIdx = state.activeIdx[drag.catKey];
+
+        ref.cards.forEach((card, idx) => {
+          const offset = idx - activeIdx;
+          if (Math.abs(offset) > 2) return;
+          const abs = Math.abs(offset);
+          const baseTx = offset * 44;
+          const dragTx = offset === 0 ? pct * 0.78 : pct * 0.36;
+          const sc = offset === 0 ? Math.max(0.92, 1 - Math.abs(pct) * 0.0022) : Math.max(0.76, 1 - abs * 0.12);
+          const rot = (offset * -1.5) + pct * 0.08;
+          card.classList.add("dragging");
+          card.style.transform = `translate(-50%, -50%) translate3d(${baseTx + dragTx}%, 0, 0) scale(${sc}) rotateY(${rot}deg)`;
+        });
+      });
+    });
+
+    function finishDrag(e) {
+      if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId)) return;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      const { catKey, dx, axis, card, startTime, deck } = drag;
+      const elapsed = Math.max(1, performance.now() - startTime);
+      const velocity = dx / elapsed; // px/ms
+      deckRefs[catKey].cards.forEach(c => c.classList.remove("dragging"));
+      try { deck.releasePointerCapture(drag.pointerId); } catch (_) {}
+      drag = null;
+
+      if (axis === "x") {
+        const cur = state.activeIdx[catKey];
+        if (dx < -48 || velocity < -0.35) goTo(catKey, cur + 1, true);
+        else if (dx > 48 || velocity > 0.35) goTo(catKey, cur - 1, true);
+        else updateDeckLayout(catKey);
+        return;
+      }
+
+      // Tap (no horizontal drag)
+      if (axis === null && card) {
+        const idx = parseInt(card.dataset.idx, 10);
+        const cur = state.activeIdx[catKey];
+        if (idx !== cur) {
+          goTo(catKey, idx, true);
+        } else {
+          togglePlayPause(catKey, idx);
+        }
+      }
+    }
+
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
+
+    // Button clicks (chevrons & mute pill)
+    main.addEventListener("click", (e) => {
+      const muteBtn = e.target.closest("[data-mute-btn]");
+      if (muteBtn) {
+        e.stopPropagation();
+        const card = muteBtn.closest(".frame");
+        if (!card) return;
+        toggleMute(card.dataset.cat, parseInt(card.dataset.idx, 10));
+        return;
+      }
+      const chev = e.target.closest("[data-chev-cat]");
+      if (chev) {
+        e.stopPropagation();
+        const k = chev.dataset.chevCat;
+        goTo(k, state.activeIdx[k] + parseInt(chev.dataset.chevDir, 10), true);
+      }
+    });
+
+    // Keyboard arrow support on focused deck
+    main.addEventListener("keydown", (e) => {
+      const deck = e.target.closest("[data-deck-cat]");
+      if (!deck) return;
+      const k = deck.dataset.deckCat;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goTo(k, state.activeIdx[k] + 1, true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goTo(k, state.activeIdx[k] - 1, true);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        togglePlayPause(k, state.activeIdx[k]);
+      }
+    });
+
+    // Auto-switch active playing video to the deck most visible on screen
+    const visibleRatios = {};
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const k = entry.target.dataset.sectionCat;
+          visibleRatios[k] = entry.intersectionRatio;
+        });
+        let bestKey = null;
+        let bestRatio = 0.45;
+        Object.keys(visibleRatios).forEach(k => {
+          if (visibleRatios[k] > bestRatio) {
+            bestRatio = visibleRatios[k];
+            bestKey = k;
+          }
+        });
+        if (bestKey && bestKey !== state.focusedDeckKey) {
+          state.focusedDeckKey = bestKey;
+          playCardInline(bestKey, state.activeIdx[bestKey]);
+        }
+      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+      CATEGORIES.forEach(c => io.observe(deckRefs[c.key].sec));
+    }
+
+    // Category Drawer
+    const drawer = document.getElementById("drawer");
+    document.getElementById("openDrawer").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-jump]");
+      if (jump) {
+        const k = jump.dataset.jump;
+        drawer.classList.remove("open");
+        state.focusedDeckKey = k;
+        setTimeout(() => playCardInline(k, state.activeIdx[k]), 250);
+        return;
+      }
+      if (e.target === drawer) drawer.classList.remove("open");
+    });
+
+    // Draggable Floating Note #fnote
+    const fnote = document.getElementById("fnote");
+    let fnDrag = null;
+    fnote.addEventListener("pointerdown", (e) => {
+      const r = fnote.getBoundingClientRect();
+      fnDrag = { ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false };
+      try { fnote.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    fnote.addEventListener("pointermove", (e) => {
+      if (!fnDrag) return;
+      fnDrag.moved = true;
+      fnote.style.left = `${e.clientX - fnDrag.ox}px`;
+      fnote.style.top = `${e.clientY - fnDrag.oy}px`;
+      fnote.style.transform = "none";
+    });
+    fnote.addEventListener("pointerup", () => {
+      if (fnDrag && !fnDrag.moved) fnote.classList.toggle("collapsed");
+      fnDrag = null;
+    });
+
+    // Init & autoplay first card inline (muted, looped) + subtle nudge
+    initDOM();
+    const firstCard = deckRefs[CATEGORIES[0].key].cards[0];
+    if (firstCard) firstCard.classList.add("nudge-once");
+    playCardInline(CATEGORIES[0].key, 0);
+  </script>
+</body>
+</html>
