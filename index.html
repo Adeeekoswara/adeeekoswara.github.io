@@ -203,44 +203,50 @@
       .hdeck-viewport { height: 198px; }
     }
 
+    /* Uniform viewport height keeps vertical stacked decks stable when mixing portrait & landscape */
+    .hdeck-viewport,
     .hdeck-viewport.portrait {
       height: 368px;
-      max-width: 560px;
-    }
-    .hdeck-viewport.portrait .frame {
-      width: 192px;
-      aspect-ratio: 9 / 16;
+      max-width: 680px;
     }
     @media (max-width: 640px) {
-      .hdeck-viewport.portrait { height: 334px; }
-      .hdeck-viewport.portrait .frame { width: 174px; }
+      .hdeck-viewport,
+      .hdeck-viewport.portrait {
+        height: 334px;
+        max-width: 100%;
+      }
     }
 
-    /* Sleek Liquid Glass Bevel Card (+10% landscape) */
+    /* Sleek Liquid Glass Bevel Card — automatic per-video aspect ratio */
     .frame {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 64%;
-      aspect-ratio: 16 / 9;
+      width: 192px;
+      aspect-ratio: 9 / 16;
       border-radius: 20px;
       overflow: hidden;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
       touch-action: none;
-      transform: translate(-50%, -50%) translate3d(0, 0, 0);
+      transform: translate(-50%, -50%) translate(0, 0);
       transition:
         transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.22s ease,
         border-color 0.24s var(--ease),
         box-shadow 0.32s var(--ease);
     }
+    .frame.ar-9-16 { width: 192px; aspect-ratio: 9 / 16; }
+    .frame.ar-3-4  { width: 242px; aspect-ratio: 3 / 4; }
+    .frame.ar-4-3  { width: 340px; aspect-ratio: 4 / 3; }
+    .frame.ar-16-9 { width: 416px; aspect-ratio: 16 / 9; }
     @media (max-width: 640px) {
-      .frame {
-        width: 81%;
-        border-radius: 17px;
-      }
+      .frame { border-radius: 17px; }
+      .frame.ar-9-16 { width: 174px; aspect-ratio: 9 / 16; }
+      .frame.ar-3-4  { width: 218px; aspect-ratio: 3 / 4; }
+      .frame.ar-4-3  { width: 278px; aspect-ratio: 4 / 3; }
+      .frame.ar-16-9 { width: 312px; aspect-ratio: 16 / 9; }
     }
     .frame::before {
       content: "";
@@ -962,47 +968,74 @@
       {
         "type": "wistia",
         "id": "c5cb0yldot",
-        "poster": "https://embed-ssl.wistia.com/deliveries/8df57e01a06af4ee9d488876bc00dcec04b1e3f7.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/8df57e01a06af4ee9d488876bc00dcec04b1e3f7.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "3kv3honnz4",
-        "poster": "https://embed-ssl.wistia.com/deliveries/6644e11494066c2120916bda3a1fbd348321d99a.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/6644e11494066c2120916bda3a1fbd348321d99a.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "o3tbyjlo56",
-        "poster": "https://embed-ssl.wistia.com/deliveries/c1fd78152c11d5ebb57086f2cab09cb00dff520d.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/c1fd78152c11d5ebb57086f2cab09cb00dff520d.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "ewh5t3tmcs",
-        "poster": "https://embed-ssl.wistia.com/deliveries/60eca3555fb2e53fa0f1873a450938b23d7f3f30.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/60eca3555fb2e53fa0f1873a450938b23d7f3f30.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "b4awqunyq3",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f7fd3e0f7092307aac05dca594eb8019e6d616e8.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/f7fd3e0f7092307aac05dca594eb8019e6d616e8.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "fi2weizg9i",
-        "poster": "https://embed-ssl.wistia.com/deliveries/42a5afe350fc6b5cc82004b4d72b52b8c40f8c25.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/42a5afe350fc6b5cc82004b4d72b52b8c40f8c25.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "4zwnp82de6",
-        "poster": "https://embed-ssl.wistia.com/deliveries/94e5013cb5c48f7d00c0832f9e02e35c4e925c3b.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/94e5013cb5c48f7d00c0832f9e02e35c4e925c3b.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "mdq29afpud",
-        "poster": "https://embed-ssl.wistia.com/deliveries/fc29e824f2a1d245103415a4d61663d024969ea7.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/fc29e824f2a1d245103415a4d61663d024969ea7.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "h603837vq5",
-        "poster": "https://embed-ssl.wistia.com/deliveries/42587998e0eb2ef31b1d16492b5f5f0211b76536.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/42587998e0eb2ef31b1d16492b5f5f0211b76536.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       }
     ]
   },
@@ -1014,42 +1047,66 @@
       {
         "type": "wistia",
         "id": "z9ggy7waq0",
-        "poster": "https://embed-ssl.wistia.com/deliveries/ad99b23ea4ec693ac48208ed2c03b7ccca41affb.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/ad99b23ea4ec693ac48208ed2c03b7ccca41affb.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "aqb43iinm9",
-        "poster": "https://embed-ssl.wistia.com/deliveries/5627e08e72dd4ed30aa0baec8fe671a06f4be530.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/5627e08e72dd4ed30aa0baec8fe671a06f4be530.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "2laglse6lc",
-        "poster": "https://embed-ssl.wistia.com/deliveries/45662702e622d068114b672708b76abf61ce952a.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/45662702e622d068114b672708b76abf61ce952a.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "j77kkgdroc",
-        "poster": "https://embed-ssl.wistia.com/deliveries/32ac410b4ce08bc8c27de282b749832a14f97453.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/32ac410b4ce08bc8c27de282b749832a14f97453.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "akephicp8o",
-        "poster": "https://embed-ssl.wistia.com/deliveries/960d27363cef5154f3bc0aabd91ecec34ad08ba2.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/960d27363cef5154f3bc0aabd91ecec34ad08ba2.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "6ev6fhmjlj",
-        "poster": "https://embed-ssl.wistia.com/deliveries/6f29ffdaa1f723b6c745d3de7bfa5693e3f725bc.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/6f29ffdaa1f723b6c745d3de7bfa5693e3f725bc.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "orisxbvfcm",
-        "poster": "https://embed-ssl.wistia.com/deliveries/062240e386e59027e73fea68691017670b65081d.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/062240e386e59027e73fea68691017670b65081d.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "36xcw26d3f",
-        "poster": "https://embed-ssl.wistia.com/deliveries/fe024a53d8cd9f07ed02b33dc92b574bd297cefa.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/fe024a53d8cd9f07ed02b33dc92b574bd297cefa.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       }
     ]
   },
@@ -1061,42 +1118,66 @@
       {
         "type": "wistia",
         "id": "1m9st74uel",
-        "poster": "https://embed-ssl.wistia.com/deliveries/53486cab62ec34e919f5b2051d99c06f3c216c77.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/53486cab62ec34e919f5b2051d99c06f3c216c77.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "krlnmiadtr",
-        "poster": "https://embed-ssl.wistia.com/deliveries/ab5cd9c0f0812e2dde46e0cb3f391fe43f68d22b.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/ab5cd9c0f0812e2dde46e0cb3f391fe43f68d22b.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "lr6jd670ze",
-        "poster": "https://embed-ssl.wistia.com/deliveries/b3c146d2f596deac9bfde25f915d400231aa6046.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/b3c146d2f596deac9bfde25f915d400231aa6046.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "n3an9fw0jm",
-        "poster": "https://embed-ssl.wistia.com/deliveries/5cf6aeeb4d3390fa70fda49ee548473b21a3da3c.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/5cf6aeeb4d3390fa70fda49ee548473b21a3da3c.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "x8czzmoz6s",
-        "poster": "https://embed-ssl.wistia.com/deliveries/5a5cb6ae6e01b46cca740fc5757bb08275ec4687.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/5a5cb6ae6e01b46cca740fc5757bb08275ec4687.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "gv7q0yvi64",
-        "poster": "https://embed-ssl.wistia.com/deliveries/5ca4de9851919b51b415f136eaff53ce8cd01efd.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/5ca4de9851919b51b415f136eaff53ce8cd01efd.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "ictfi0ikcw",
-        "poster": "https://embed-ssl.wistia.com/deliveries/1f4a79a0ff757821fa1f2cd07ae60838d1a37097.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/1f4a79a0ff757821fa1f2cd07ae60838d1a37097.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "x3z30jpc84",
-        "poster": "https://embed-ssl.wistia.com/deliveries/96debf232d94250a24d70bd487ee3926953514c3.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/96debf232d94250a24d70bd487ee3926953514c3.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       }
     ]
   },
@@ -1108,77 +1189,122 @@
       {
         "type": "wistia",
         "id": "y5u1ubrca2",
-        "poster": "https://embed-ssl.wistia.com/deliveries/7c536a73a34b64564651b3d0fedb42993ad7f5c9.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/7c536a73a34b64564651b3d0fedb42993ad7f5c9.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "0t1uqx5np7",
-        "poster": "https://embed-ssl.wistia.com/deliveries/d5269fac1b7fb77c4251572555b642566d8dd3a5.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/d5269fac1b7fb77c4251572555b642566d8dd3a5.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "hy55vug2q2",
-        "poster": "https://embed-ssl.wistia.com/deliveries/7a2ed48ab5842c5357e3137aa7a007660989fbdd.jpg?image_crop_resized=320x240"
+        "poster": "https://embed-ssl.wistia.com/deliveries/7a2ed48ab5842c5357e3137aa7a007660989fbdd.jpg?image_crop_resized=320x240",
+        "w": 960,
+        "h": 720,
+        "ar": "ar-4-3"
       },
       {
         "type": "wistia",
         "id": "os5f3cp2f2",
-        "poster": "https://embed-ssl.wistia.com/deliveries/d603695c9dc62b8f4003dc012bc762bec8e9df68.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/d603695c9dc62b8f4003dc012bc762bec8e9df68.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       },
       {
         "type": "wistia",
         "id": "6gu10f5jij",
-        "poster": "https://embed-ssl.wistia.com/deliveries/3b7fc79ea336f9ee233c777c985fdfd1fd2b2473.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/3b7fc79ea336f9ee233c777c985fdfd1fd2b2473.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "b61zn6epxc",
-        "poster": "https://embed-ssl.wistia.com/deliveries/b87e10f9fbef91aa664f3955098ca0e2da65c2b2.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/b87e10f9fbef91aa664f3955098ca0e2da65c2b2.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "131duu92j5",
-        "poster": "https://embed-ssl.wistia.com/deliveries/3287f2daa16ba2aac72c23a66f60e3ffa2f64483.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/3287f2daa16ba2aac72c23a66f60e3ffa2f64483.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "8dgd0uh0is",
-        "poster": "https://embed-ssl.wistia.com/deliveries/a10c5d7a2ac15c92a2d5d794d0b321397af7a53e.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/a10c5d7a2ac15c92a2d5d794d0b321397af7a53e.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "3fkmysvbnu",
-        "poster": "https://embed-ssl.wistia.com/deliveries/86700f7a8daf24fff43fe9c0fa11f8c673afb157.jpg?image_crop_resized=320x240"
+        "poster": "https://embed-ssl.wistia.com/deliveries/86700f7a8daf24fff43fe9c0fa11f8c673afb157.jpg?image_crop_resized=320x240",
+        "w": 960,
+        "h": 720,
+        "ar": "ar-4-3"
       },
       {
         "type": "wistia",
         "id": "bzwy3kvtx7",
-        "poster": "https://embed-ssl.wistia.com/deliveries/3257423736aed78cd5b74a5ecd2ee2a929994e6c.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/3257423736aed78cd5b74a5ecd2ee2a929994e6c.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "t6lflgerwe",
-        "poster": "https://embed-ssl.wistia.com/deliveries/865e40c7062778845206ef1df820634f12dea4f9.jpg?image_crop_resized=240x320"
+        "poster": "https://embed-ssl.wistia.com/deliveries/865e40c7062778845206ef1df820634f12dea4f9.jpg?image_crop_resized=240x320",
+        "w": 720,
+        "h": 960,
+        "ar": "ar-3-4"
       },
       {
         "type": "wistia",
         "id": "wkoy6fwdtp",
-        "poster": "https://embed-ssl.wistia.com/deliveries/306d959ef8cf072fd8e40c6b4bde1790288af013.jpg?image_crop_resized=320x240"
+        "poster": "https://embed-ssl.wistia.com/deliveries/306d959ef8cf072fd8e40c6b4bde1790288af013.jpg?image_crop_resized=320x240",
+        "w": 960,
+        "h": 720,
+        "ar": "ar-4-3"
       },
       {
         "type": "wistia",
         "id": "yoxxgtp36q",
-        "poster": "https://embed-ssl.wistia.com/deliveries/05048833b3fa58aeb40d87edaa25d6c643b63910.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/05048833b3fa58aeb40d87edaa25d6c643b63910.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       },
       {
         "type": "wistia",
         "id": "njdo2k6akh",
-        "poster": "https://embed-ssl.wistia.com/deliveries/ad96bdbbaa60747b80827c32fb09543e677b33a6.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/ad96bdbbaa60747b80827c32fb09543e677b33a6.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "z7cvbbbge6",
-        "poster": "https://embed-ssl.wistia.com/deliveries/6e2eed926574a17f8f1664fdd8e10faa39f158bc.jpg?image_crop_resized=320x240"
+        "poster": "https://embed-ssl.wistia.com/deliveries/6e2eed926574a17f8f1664fdd8e10faa39f158bc.jpg?image_crop_resized=320x240",
+        "w": 960,
+        "h": 720,
+        "ar": "ar-4-3"
       }
     ]
   },
@@ -1189,53 +1315,67 @@
     "items": [
       {
         "type": "wistia",
-        "id": "1p2tfbbc2x",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=360x202"
-      },
-      {
-        "type": "wistia",
-        "id": "mf8dzvxpsc",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=360x202"
-      },
-      {
-        "type": "wistia",
         "id": "xwiiuoncox",
-        "poster": "https://embed-ssl.wistia.com/deliveries/ad42ae32734c3e45fd44a2116f89c55b04315a78.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/ad42ae32734c3e45fd44a2116f89c55b04315a78.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "c0041khd1j",
-        "poster": "https://embed-ssl.wistia.com/deliveries/ede97a6d9203965b7a183d30f3440e1ca02e97bd.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/ede97a6d9203965b7a183d30f3440e1ca02e97bd.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "h5yavc4yno",
-        "poster": "https://embed-ssl.wistia.com/deliveries/ff279595438046afb75b2fc5b2a0ea36a86b4c9b.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/ff279595438046afb75b2fc5b2a0ea36a86b4c9b.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "6ztulju4og",
-        "poster": "https://embed-ssl.wistia.com/deliveries/7d719bb61d8c61fbb55bcc09649fc5f524f09051.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/7d719bb61d8c61fbb55bcc09649fc5f524f09051.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "mrgjwhugb9",
-        "poster": "https://embed-ssl.wistia.com/deliveries/db9b107a59cc2067e53a141496bf5c2f32b1a911.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/db9b107a59cc2067e53a141496bf5c2f32b1a911.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "4494o7evfz",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f7f1b8df728edf0ea22f806605a20a1f1cd1ea9d.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/f7f1b8df728edf0ea22f806605a20a1f1cd1ea9d.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "c348cj1yi3",
-        "poster": "https://embed-ssl.wistia.com/deliveries/347d6b960bf9b8d2db344e808638f71cbd12b074.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/347d6b960bf9b8d2db344e808638f71cbd12b074.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "2kwd22tyme",
-        "poster": "https://embed-ssl.wistia.com/deliveries/22074cd5ec6b6c485a769621385356fd3df381bf.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/22074cd5ec6b6c485a769621385356fd3df381bf.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       }
     ]
   },
@@ -1246,48 +1386,51 @@
     "items": [
       {
         "type": "wistia",
-        "id": "6ze5abfosn",
-        "poster": "https://embed-ssl.wistia.com/deliveries/0d19e09d3760eb27020b096d7e42fad34ab53fbd.jpg?image_crop_resized=225x400"
-      },
-      {
-        "type": "wistia",
-        "id": "dmj637h4xb",
-        "poster": "https://embed-ssl.wistia.com/deliveries/b3b8a8c0a25aa0e9b5bdf0f776d13e35ce4ccf24.jpg?image_crop_resized=225x400"
-      },
-      {
-        "type": "wistia",
-        "id": "h10qi6305j",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=360x202"
-      },
-      {
-        "type": "wistia",
         "id": "yqtz0uh8f4",
-        "poster": "https://embed-ssl.wistia.com/deliveries/2096f9718f2b64edb7c24727a37545de3212ae85.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/2096f9718f2b64edb7c24727a37545de3212ae85.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "98vw3te6ez",
-        "poster": "https://embed-ssl.wistia.com/deliveries/46b060578da050b4f6aa1a7594bcb6989c7022ca.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/46b060578da050b4f6aa1a7594bcb6989c7022ca.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "2c8arzrmtw",
-        "poster": "https://embed-ssl.wistia.com/deliveries/e8754d2dbe9b0b640491504ee6a5f9903cd3ae93.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/e8754d2dbe9b0b640491504ee6a5f9903cd3ae93.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "75h7dg0vcs",
-        "poster": "https://embed-ssl.wistia.com/deliveries/32d1162b2509ea01029faf33a29eb334c0853fa4.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/32d1162b2509ea01029faf33a29eb334c0853fa4.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "36ud0739i5",
-        "poster": "https://embed-ssl.wistia.com/deliveries/1a8a4e6aeb2fde59a8befb55a4ab96fca61619c7.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/1a8a4e6aeb2fde59a8befb55a4ab96fca61619c7.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "yht6sq76ij",
-        "poster": "https://embed-ssl.wistia.com/deliveries/7d9b6d648a815d071c39feeffdf58c9ab02e01a6.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/7d9b6d648a815d071c39feeffdf58c9ab02e01a6.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       }
     ]
   },
@@ -1298,33 +1441,43 @@
     "items": [
       {
         "type": "wistia",
-        "id": "47qj8sm2z5",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=360x202"
-      },
-      {
-        "type": "wistia",
         "id": "d4w5rbc9uq",
-        "poster": "https://embed-ssl.wistia.com/deliveries/d00250f5d4a51216d07b3b79d336b1de2e431228.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/d00250f5d4a51216d07b3b79d336b1de2e431228.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       },
       {
         "type": "wistia",
         "id": "jlgamgcclv",
-        "poster": "https://embed-ssl.wistia.com/deliveries/610ac43b24a93779de833845cf8d5c946d8c136d.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/610ac43b24a93779de833845cf8d5c946d8c136d.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "vf7pp2msds",
-        "poster": "https://embed-ssl.wistia.com/deliveries/faf4fb5b9fac0c088bf471732b06c9c127dd3705.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/faf4fb5b9fac0c088bf471732b06c9c127dd3705.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "c3cancsaxd",
-        "poster": "https://embed-ssl.wistia.com/deliveries/a49d94c3e4af4df6ab88535b4dfe3fcb2de8d123.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/a49d94c3e4af4df6ab88535b4dfe3fcb2de8d123.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "znpj8sqw90",
-        "poster": "https://embed-ssl.wistia.com/deliveries/5590eca9c7c291b3ad10f203b08a6eb25cd7734f.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/5590eca9c7c291b3ad10f203b08a6eb25cd7734f.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       }
     ]
   },
@@ -1335,28 +1488,27 @@
     "items": [
       {
         "type": "wistia",
-        "id": "q2sc6a36js",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=360x202"
-      },
-      {
-        "type": "wistia",
-        "id": "iy4b1sxpoi",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f575b1b678b9dd8f00ab5d81dc28128006e4b05d.jpg?image_crop_resized=360x202"
-      },
-      {
-        "type": "wistia",
         "id": "j39zetvhr0",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f9ff484658047e2abec69bc5d2755347810b48a9.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/f9ff484658047e2abec69bc5d2755347810b48a9.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "84h6svamw0",
-        "poster": "https://embed-ssl.wistia.com/deliveries/6863c7cdd08620144c317a8304806f497ae9f6f7.jpg?image_crop_resized=225x400"
+        "poster": "https://embed-ssl.wistia.com/deliveries/6863c7cdd08620144c317a8304806f497ae9f6f7.jpg?image_crop_resized=225x400",
+        "w": 720,
+        "h": 1280,
+        "ar": "ar-9-16"
       },
       {
         "type": "wistia",
         "id": "yl2bqb8gp8",
-        "poster": "https://embed-ssl.wistia.com/deliveries/81b905282884ff52024d78670cc0074c712940c4.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/81b905282884ff52024d78670cc0074c712940c4.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       }
     ]
   },
@@ -1368,22 +1520,34 @@
       {
         "type": "wistia",
         "id": "rwgl362h04",
-        "poster": "https://embed-ssl.wistia.com/deliveries/8e7f53e57ee9f4c2b86cbcb39fed7ece7539ced9.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/8e7f53e57ee9f4c2b86cbcb39fed7ece7539ced9.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       },
       {
         "type": "wistia",
         "id": "khh14wheb8",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f46c5410f727ac02696c2f35dcf3731c004c5634.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/f46c5410f727ac02696c2f35dcf3731c004c5634.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       },
       {
         "type": "wistia",
         "id": "buu2izc8ih",
-        "poster": "https://embed-ssl.wistia.com/deliveries/f9936cc491169029299be4628ce1ec277004304b.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/f9936cc491169029299be4628ce1ec277004304b.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       },
       {
         "type": "wistia",
         "id": "k5x0qq3frk",
-        "poster": "https://embed-ssl.wistia.com/deliveries/3dca8c99f9e55e8be3f68413a32a809562c02ecb.jpg?image_crop_resized=360x202"
+        "poster": "https://embed-ssl.wistia.com/deliveries/3dca8c99f9e55e8be3f68413a32a809562c02ecb.jpg?image_crop_resized=360x202",
+        "w": 960,
+        "h": 540,
+        "ar": "ar-16-9"
       }
     ]
   }
@@ -1463,7 +1627,7 @@
         const cardsHtml = cat.items.map((item, idx) => {
           const liked = wishlistIds.includes(item.id);
           return `
-            <div class="frame" data-cat="${cat.key}" data-idx="${idx}" data-vid="${item.id}">
+            <div class="frame ${item.ar || (cat.portrait ? "ar-9-16" : "ar-16-9")}" data-cat="${cat.key}" data-idx="${idx}" data-vid="${item.id}">
               <img class="poster" src="${item.poster || ""}" alt="" loading="eager" decoding="async" fetchpriority="${catIndex === 0 && idx === 0 ? "high" : "low"}" draggable="false" />
               <div class="wistia-slot" data-slot-for="${item.id}"></div>
               <div class="card-gesture-layer"></div>
