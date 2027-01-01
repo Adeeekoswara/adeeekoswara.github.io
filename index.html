@@ -1,137 +1,158 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ade Koswara — Swipe Deck Portfolio</title>
-  <meta name="theme-color" content="#000000" />
+  <title>@adeeekoswara</title>
+  <meta name="theme-color" content="#030407" id="metaThemeColor" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #000000;
+      --bg-base: #030407;
+      --bg-mesh:
+        radial-gradient(ellipse 72% 48% at 15% 10%, rgba(48, 62, 94, 0.46) 0%, transparent 60%),
+        radial-gradient(ellipse 66% 44% at 86% 22%, rgba(58, 46, 86, 0.38) 0%, transparent 58%),
+        radial-gradient(ellipse 76% 52% at 50% 78%, rgba(30, 38, 56, 0.44) 0%, transparent 64%),
+        linear-gradient(170deg, #07090f 0%, #000000 52%, #080b14 100%);
+      --grain-opacity: 0.028;
+      --card-bezel: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.09) 48%, rgba(255, 255, 255, 0.16) 100%);
+      --card-rim-light: rgba(255, 255, 255, 0.52);
+      --card-rim-depth: rgba(0, 0, 0, 0.72);
+      --needs-bg: rgba(16, 18, 26, 0.42);
+      --needs-backdrop: rgba(0, 0, 0, 0.24);
+      --needs-chip-bg: rgba(255, 255, 255, 0.09);
+      --needs-chip-hover: rgba(255, 255, 255, 0.20);
       --text: #f3f4f6;
-      --muted: rgba(229, 231, 235, 0.58);
-      --divider: rgba(255, 255, 255, 0.10);
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --muted: rgba(229, 231, 235, 0.56);
+      --divider: rgba(255, 255, 255, 0.09);
+      --head-bg: rgba(6, 6, 9, 0.76);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-hover: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-stroke: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --card-bg: #08080a;
+      --card-border: rgba(255, 255, 255, 0.16);
+      --card-shadow: 0 18px 46px rgba(0, 0, 0, 0.84);
+      --card-front-shadow: 0 28px 66px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --track-bg: rgba(255, 255, 255, 0.14);
+      --thumb-bg: #ffffff;
+      --thumb-glow: rgba(255, 255, 255, 0.55);
+      --dock-bg: rgba(14, 14, 18, 0.78);
+      --dock-border: rgba(255, 255, 255, 0.18);
+      --dock-shadow: 0 16px 40px rgba(0, 0, 0, 0.90), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --drawer-bg: rgba(14, 14, 18, 0.94);
+      --drawer-backdrop: rgba(0, 0, 0, 0.65);
+      --drawer-item-bg: rgba(255, 255, 255, 0.05);
+      --drawer-item-hover: rgba(255, 255, 255, 0.12);
+      --chev-bg: rgba(12, 12, 16, 0.60);
+      --chev-color: #ffffff;
+      --chev-border: rgba(255, 255, 255, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: var(--bg); }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
     body {
-      background: var(--bg);
+      position: relative;
+      background-color: var(--bg-base);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 120px;
+      padding-bottom: 204px;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    /* Subtle tactile film grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* Header */
     .site-head {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 18px 20px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--divider);
       position: sticky;
       top: 0;
       z-index: 200;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--head-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--divider);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
     }
-    .brand {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    .head-actions {
+    .site-head-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
     }
-    .archive-link {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #e5e7eb;
+    .brand {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-transform: lowercase;
+      color: var(--text);
       text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-    .archive-link:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.36);
-    }
+
 
     /* Main */
     main {
+      position: relative;
+      z-index: 1;
       max-width: 920px;
       margin: 0 auto;
     }
     .stack-section {
-      padding: 26px 0 28px;
-      border-bottom: 1px solid var(--divider);
+      position: relative;
+      padding: 10px 0 12px;
+      border-bottom: none;
       overflow: hidden;
     }
-    .stack-section:last-of-type { border-bottom: none; }
     .stack-head {
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .capsule-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 45;
+      pointer-events: none;
     }
     .capsule {
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 5px 13px;
-      border-radius: 999px;
-    }
-    .count-badge {
+      display: inline-block;
       font-size: 11px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-stroke);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
     }
-    .view-all {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .view-all:hover { color: #fff; }
 
     /* Horizontal Stacked Swipe Deck */
     .hdeck-viewport {
       position: relative;
       width: 100%;
-      max-width: 820px;
-      height: 360px;
+      max-width: 760px;
+      height: 274px;
       margin: 0 auto;
       touch-action: pan-y;
       user-select: none;
@@ -142,51 +163,48 @@
     }
     .hdeck-viewport:active { cursor: grabbing; }
     @media (max-width: 640px) {
-      .hdeck-viewport { height: 228px; }
+      .hdeck-viewport { height: 186px; }
     }
 
-    /* Portrait 9:16 vertical deck variant */
+    /* Portrait 9:16 vertical deck variant (compact so next deck peeks below!) */
     .hdeck-viewport.portrait {
-      height: 452px;
-      max-width: 560px;
+      height: 332px;
+      max-width: 520px;
     }
     .hdeck-viewport.portrait .frame {
-      width: 232px;
+      width: 174px;
       aspect-ratio: 9 / 16;
     }
     @media (max-width: 640px) {
-      .hdeck-viewport.portrait { height: 404px; }
-      .hdeck-viewport.portrait .frame { width: 208px; }
+      .hdeck-viewport.portrait { height: 304px; }
+      .hdeck-viewport.portrait .frame { width: 158px; }
     }
 
-    /* 3D Liquid Glass Bevel Card */
+    /* Clean Liquid Glass Bevel Card */
     .frame {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 72%;
+      width: 58%;
       aspect-ratio: 16 / 9;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
-      background: #08080a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-        0 18px 46px rgba(0, 0, 0, 0.85);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
       will-change: transform, opacity;
       transform: translate(-50%, -50%) translate3d(0, 0, 0);
       transition:
-        transform 0.46s var(--ease),
-        opacity 0.36s var(--ease),
-        filter 0.36s var(--ease),
-        border-color 0.28s var(--ease),
-        box-shadow 0.36s var(--ease);
+        transform 0.34s var(--ease),
+        opacity 0.28s var(--ease),
+        filter 0.28s var(--ease),
+        border-color 0.24s var(--ease),
+        box-shadow 0.28s var(--ease);
     }
     @media (max-width: 640px) {
       .frame {
-        width: 82%;
-        border-radius: 18px;
+        width: 74%;
+        border-radius: 16px;
       }
     }
     .frame::before {
@@ -195,7 +213,8 @@
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0.02) 100%);
+      border-radius: inherit;
+      background: linear-gradient(148deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.05) 30%, rgba(255,255,255,0) 58%, rgba(255,255,255,0.12) 100%);
     }
     .frame.dragging { transition: none !important; }
     .frame.is-hidden {
@@ -204,14 +223,11 @@
       visibility: hidden;
     }
     .frame.is-front {
-      border-color: rgba(255, 255, 255, 0.44);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        0 26px 64px rgba(0, 0, 0, 0.96);
+      border-color: var(--glass-border);
+      box-shadow: var(--card-front-shadow);
     }
 
     .frame img.poster,
-    .frame video.inline-video,
     .frame iframe.inline-iframe {
       position: absolute;
       inset: 0;
@@ -226,18 +242,12 @@
       z-index: 1;
       pointer-events: none;
     }
-    .frame video.inline-video,
     .frame iframe.inline-iframe {
       z-index: 2;
-    }
-    .frame iframe.inline-iframe {
       pointer-events: none;
     }
-    .frame.interactive-iframe iframe.inline-iframe {
-      pointer-events: auto;
-    }
 
-    /* Full-card swipe & tap surface (allows dragging even while video is playing!) */
+    /* Full-card swipe & tap surface */
     .card-gesture-layer {
       position: absolute;
       inset: 0;
@@ -256,8 +266,8 @@
       width: 32px;
       height: 32px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(8, 8, 12, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(10, 10, 14, 0.58);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #fff;
@@ -268,10 +278,10 @@
       transition: transform 0.18s var(--ease), background 0.18s var(--ease);
     }
     .frame.is-front .mute-btn { display: inline-flex; }
-    .mute-btn:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.06); }
+    .mute-btn:hover { background: rgba(0, 0, 0, 0.78); transform: scale(1.06); }
     .mute-btn:active { transform: scale(0.94); }
 
-    /* Subtle Tap Flash Indicator (Pause/Play feedback) */
+    /* Subtle Tap Flash Indicator */
     .tap-flash {
       position: absolute;
       top: 50%;
@@ -298,28 +308,6 @@
       transform: translate(-50%, -50%) scale(1);
     }
 
-    /* Ultra-thin silver inline progress bar at bottom edge */
-    .card-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      z-index: 6;
-      background: rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .frame.is-front.is-playing .card-progress { opacity: 1; }
-    .card-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
-      transition: width 0.12s linear;
-    }
-
     /* One-shot subtle cue animation */
     @keyframes peekNudge {
       0%   { transform: translate(-50%, -50%) translate3d(0%, 0, 0) scale(1); }
@@ -339,38 +327,38 @@
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(12, 12, 16, 0.56);
+      border: 1px solid var(--chev-border);
+      background: var(--chev-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--chev-color);
+      box-shadow: var(--glass-shadow);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transform: translateY(-50%);
-      transition: opacity 0.28s var(--ease), background 0.2s;
+      transition: opacity 0.28s var(--ease), background 0.2s, transform 0.2s;
     }
-    .edge-chevron:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .edge-chevron:hover { background: var(--glass-hover); }
     .edge-chevron.prev { left: 10px; }
     .edge-chevron.next { right: 10px; }
     .edge-chevron.hidden { opacity: 0; pointer-events: none; }
 
-    /* Sliding Silver Progress Bar Pill */
+    /* Ultra-clean Progress Bar Pill ONLY (no numbers, no text hint) */
     .slide-pill-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
+      margin-top: 6px;
       padding: 0 20px;
     }
     .slide-track {
       position: relative;
-      width: 126px;
+      width: 118px;
       height: 4px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--track-bg);
       overflow: hidden;
     }
     .slide-thumb {
@@ -379,25 +367,149 @@
       bottom: 0;
       left: 0;
       border-radius: 99px;
-      background: #ffffff;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
-      transition: transform 0.4s var(--ease);
+      background: var(--thumb-bg);
+      box-shadow: 0 0 10px var(--thumb-glow);
+      transition: transform 0.4s var(--ease), background 0.35s var(--ease);
     }
-    .slide-label {
-      font-size: 10.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 44px;
+
+    /* Floating Harga Video — pinned top-right, non-closable */
+    #floating-harga {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 920;
     }
-    .swipe-hint {
-      font-size: 10.5px;
-      color: rgba(229, 231, 235, 0.46);
-      text-align: center;
-      margin-top: 6px;
-      letter-spacing: 0.04em;
-      transition: opacity 0.4s var(--ease);
+    #floating-harga .fh-link {
+      display: block;
+      width: 118px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #141414;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      outline: none;
+      transition: transform 0.2s var(--ease);
     }
-    .swipe-hint.fade-out { opacity: 0; pointer-events: none; }
+    #floating-harga .fh-link:hover { transform: scale(1.03); }
+    #floating-harga video {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      #floating-harga .fh-link { width: 98px; border-radius: 10px; }
+    }
+
+    /* Floating Price Note — bottom-center above dock, transparent, expandable, non-closable */
+    #fnote {
+      position: fixed;
+      bottom: max(62px, calc(env(safe-area-inset-bottom) + 54px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 880;
+      width: calc(100% - 28px);
+      max-width: 340px;
+      background: rgba(14, 16, 24, 0.36);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 8px 12px;
+      color: #f3f4f6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+      transition: max-width 0.28s var(--ease), padding 0.28s var(--ease), background 0.25s var(--ease);
+    }
+    #fnote.expanded {
+      max-width: 390px;
+      padding: 12px 14px;
+      background: rgba(14, 16, 24, 0.50);
+    }
+    .fnote-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fnote-summary {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #f3f4f6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fnote-toggle {
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+      transition: background 0.18s var(--ease);
+    }
+    .fnote-toggle:hover { background: rgba(255, 255, 255, 0.24); }
+    .fnote-details {
+      display: none;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .fnote-promo {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 11px;
+      line-height: 1.52;
+      color: rgba(243, 244, 246, 0.86);
+    }
+    .fnote-promo p { margin: 0 0 7px; }
+    .fnote-promo p:last-child { margin-bottom: 0; }
+    .fnote-promo strong { color: #ffffff; font-weight: 600; }
+    #fnote.expanded .fnote-details { display: block; }
+    .fnote-prices {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+    .fnote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .fnote-row span:first-child { color: rgba(243, 244, 246, 0.85); }
+    .fnote-row span:last-child { font-weight: 600; color: #ffffff; white-space: nowrap; }
+    .fnote-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .fnote-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.92;
+      transition: opacity 0.18s;
+    }
+    .fnote-link:hover { opacity: 1; }
 
     /* Bottom Dock */
     .dock {
@@ -405,47 +517,129 @@
       bottom: max(14px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 430px;
-      background: rgba(14, 14, 18, 0.78);
+      width: calc(100% - 22px);
+      max-width: 460px;
+      background: var(--dock-bg);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--dock-border);
       border-radius: 999px;
-      padding: 6px 8px 6px 15px;
+      padding: 6px 8px 6px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       z-index: 900;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      box-shadow: var(--dock-shadow);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
     }
     .dock-left {
       font-size: 12px;
       font-weight: 500;
-      color: #fff;
+      color: var(--text);
       background: none;
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .dock-icons { display: flex; align-items: center; gap: 6px; }
+    .dock-cta {
+      flex: 1;
+      max-width: 220px;
+      min-width: 0;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--text);
+      color: var(--bg-base);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
+    }
+    @media (max-width: 420px) {
+      .dock-cta { font-size: 9.5px; padding: 0 9px; }
+    }
+    .dock-cta:hover { transform: scale(1.03); }
+    .dock-cta:active { transform: scale(0.96); }
+    .dock-icons { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .dock-circle {
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
+      border: 1px solid var(--glass-stroke);
+      background: var(--glass-bg);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       transition: background 0.2s, transform 0.2s;
     }
-    .dock-circle:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.06); }
+    .dock-circle:hover { background: var(--glass-hover); transform: scale(1.06); }
     .dock-circle svg { fill: none !important; stroke: currentColor !important; }
+    .dock-circle.wa {
+      background: #25D366;
+      border-color: #25D366;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.42);
+    }
+    .dock-circle.wa:hover { background: #1ebe5b; }
+    .dock-circle.wa svg { fill: #ffffff !important; stroke: none !important; }
+
+    /* Needs Modal grid items */
+    .needs-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -6px 0 12px;
+      line-height: 1.4;
+    }
+    .needs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      max-height: 58vh;
+      overflow-y: auto;
+    }
+    .need-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--drawer-item-bg);
+      border: 1px solid var(--divider);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      transition: background 0.18s var(--ease), transform 0.15s var(--ease), border-color 0.18s var(--ease);
+    }
+    .need-chip:hover {
+      background: var(--drawer-item-hover);
+      border-color: rgba(37, 211, 102, 0.55);
+      transform: translateY(-1px);
+    }
+    .need-chip span.arrow {
+      color: #25D366;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .need-chip.full { grid-column: 1 / -1; justify-content: center; font-weight: 600; background: rgba(37, 211, 102, 0.12); border-color: rgba(37, 211, 102, 0.36); }
 
     /* Category Drawer */
     .drawer {
@@ -455,34 +649,36 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--drawer-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: 18px;
     }
     .drawer.open { display: flex; }
     .drawer-card {
       width: 100%;
-      max-width: 420px;
-      background: rgba(14, 14, 18, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      max-width: 400px;
+      background: var(--drawer-bg);
+      border: 1px solid var(--dock-border);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+      box-shadow: var(--card-front-shadow);
     }
     .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--text);
     }
     .drawer-close {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 20px;
+      font-size: 22px;
+      line-height: 1;
       cursor: pointer;
       padding: 0 4px;
     }
@@ -493,64 +689,98 @@
     }
     .drawer-item {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 14px;
-      color: #f3f4f6;
+      color: var(--text);
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      font-size: 12.5px;
+      background: var(--drawer-item-bg);
+      border: 1px solid var(--divider);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.18s var(--ease);
     }
-    .drawer-item:hover { background: rgba(255, 255, 255, 0.12); }
+    .drawer-item:hover { background: var(--drawer-item-hover); }
 
-    /* Centered Draggable Floating Note #fnote */
-    #fnote {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1000;
-      max-width: 248px;
-      font-size: 10.5px;
-      line-height: 1.4;
-      color: #e5e7eb;
-      background: rgba(16, 16, 20, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    /* Transparent frosted glass style for "MAU BIKIN APA?" menu */
+    #needsDrawer {
+      background: var(--needs-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #needsDrawer .drawer-card {
+      background: var(--needs-bg);
+      backdrop-filter: blur(30px) saturate(165%);
+      -webkit-backdrop-filter: blur(30px) saturate(165%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--card-front-shadow);
+    }
+    #needsDrawer .need-chip {
+      background: var(--needs-chip-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-radius: 14px;
-      padding: 6px 12px;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.78);
-      text-align: center;
+      border: 1px solid var(--glass-border);
     }
-    #fnote:active { cursor: grabbing; }
-    #fnote.collapsed {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    #needsDrawer .need-chip:hover {
+      background: var(--needs-chip-hover);
     }
   </style>
 </head>
 <body>
 
   <header class="site-head">
-    <a class="brand" href="#top">ADEEEKOSWARA</a>
-    <div class="head-actions">
-      <a class="archive-link" href="https://adeeekoswara.blogspot.com/" target="_blank" rel="noopener">Arsip 400+ →</a>
+    <div class="site-head-inner">
+      <a class="brand" href="#top">@adeeekoswara</a>
+
     </div>
   </header>
 
-  <div id="fnote" class="collapsed" title="Geser untuk memindahkan · Klik untuk buka/tutup">
-    74 video Wistia · 9 kategori. Geser kartu untuk pindah — hanya 1 yang play &amp; loop.
+  <main id="top"></main>
+
+  <!-- Floating Harga Video (sama seperti di Blogspot) -->
+  <div id="floating-harga">
+    <a class="fh-link" href="https://wa.me/6281224937647?text=Halo%2C%20saya%20ingin%20tanya%20harga%20%26%20pesan%20produksi" target="_blank" rel="noopener">
+      <video src="https://files.catbox.moe/h1bc1x.mp4" autoplay loop muted playsinline preload="auto"></video>
+    </a>
   </div>
 
-  <main id="top"></main>
+  <!-- Floating Price Note (bottom-center, transparent, expandable, non-closable) -->
+  <aside id="fnote" aria-label="Daftar Harga">
+    <div class="fnote-top">
+      <span class="fnote-summary">Daftar Harga &amp; Info Produksi</span>
+      <button class="fnote-toggle" id="fnoteToggle" type="button">Perlebar</button>
+    </div>
+    <div class="fnote-details">
+      <div class="fnote-prices">
+        <div class="fnote-row"><span>Ilustrasi</span><span>100 rb / menit</span></div>
+        <div class="fnote-row"><span>Iklan Cinematic</span><span>350 rb / menit</span></div>
+        <div class="fnote-row"><span>Drama Premium Realistis</span><span>1 juta / menit</span></div>
+      </div>
+      <div class="fnote-contacts">
+        <a class="fnote-link" href="https://wa.me/6281224937647" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          <span>+6281224937647</span>
+        </a>
+        <a class="fnote-link" href="https://www.instagram.com/adeeekoswara/" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>
+          <span>@adeeekoswara</span>
+        </a>
+      </div>
+      <div class="fnote-promo">
+        <p><strong>Saatnya Membuat Bisnis Anda Lebih Menarik Melalui Video AI.</strong></p>
+        <p>Punya produk yang ingin dipromosikan? Ingin bisnis terlihat lebih profesional? Atau memiliki ide video kreatif yang ingin diwujudkan?</p>
+        <p>Kami siap membantu Anda mengubah ide menjadi karya visual berbasis AI dengan tampilan realistis, sinematik, dan menarik perhatian.</p>
+        <p>Mulai dari video iklan komersial, promosi produk, showcase properti, branding bisnis, hingga ilustrasi kreatif untuk kebutuhan media sosial dan pemasaran.</p>
+        <p>Dengan teknologi AI dan kreativitas visual, Anda dapat menghadirkan video promosi yang menarik tanpa harus melalui proses produksi konvensional yang rumit dan memakan banyak biaya.</p>
+        <p>Jangan biarkan ide menarik Anda hanya menjadi rencana. Saatnya mewujudkannya menjadi sebuah karya visual.</p>
+        <p><strong>SIAP MEMBUAT VIDEO UNTUK BISNIS ANDA?</strong></p>
+        <p>Ceritakan konsep atau kebutuhan video yang Anda inginkan. Kami akan membantu mengembangkan ide tersebut menjadi konsep visual yang sesuai dengan tujuan promosi Anda.</p>
+        <p>Tidak perlu khawatir jika belum memiliki konsep. Anda juga bisa berkonsultasi terlebih dahulu sebelum melakukan pemesanan.</p>
+        <p>Konsultasikan ide Anda sekarang dan mulai buat video yang berbeda dari biasanya.</p>
+        <p><strong>HUBUNGI KAMI &amp; PESAN VIDEO ANDA SEKARANG!</strong></p>
+      </div>
+    </div>
+  </aside>
 
   <!-- Bottom Dock -->
   <nav class="dock" aria-label="Navigasi utama">
@@ -558,12 +788,13 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>
       Kategori
     </button>
+    <button class="dock-cta" id="openNeeds" type="button">mau bikin apa? bilang aja di sini</button>
     <div class="dock-icons">
       <a class="dock-circle" href="https://www.instagram.com/adeeekoswara/" target="_blank" rel="noopener" aria-label="Instagram">
         <svg width="15" height="15" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>
       </a>
-      <a class="dock-circle" href="https://wa.me/6281224937647" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg width="15" height="15" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <a class="dock-circle wa" href="https://wa.me/6281224937647" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
       </a>
     </div>
   </nav>
@@ -572,24 +803,31 @@
   <div class="drawer" id="drawer">
     <div class="drawer-card">
       <div class="drawer-head">
-        <span>Pilih Kategori</span>
-        <button class="drawer-close" id="closeDrawer" type="button" aria-label="Tutup">×</button>
+        <span>Kategori</span>
+        <button class="drawer-close" id="closeDrawer" type="button" aria-label="Tutup">&#215;</button>
       </div>
       <div class="drawer-list" id="drawerList"></div>
     </div>
   </div>
 
+  <!-- Floating Needs Template Drawer ("MAU BIKIN APA?") -->
+  <div class="drawer" id="needsDrawer">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <span>mau bikin apa? bilang aja di sini</span>
+        <button class="drawer-close" id="closeNeeds" type="button" aria-label="Tutup">&#215;</button>
+      </div>
+      <p class="needs-sub">Pilih kebutuhanmu — langsung terhubung ke WhatsApp dengan pesan otomatis.</p>
+      <div class="needs-grid" id="needsGrid"></div>
+    </div>
+  </div>
+
   <script>
-    /* ================================================================
-       DATA VIDEO WISTIA — TINGGAL TEMPEL ID WISTIA
-       - Format: { type: "wistia", id: "MEDIA_ID", poster: "URL_THUMB" }
-       ================================================================ */
     const CATEGORIES = [
   {
     "key": "property",
     "label": "Property",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -642,7 +880,6 @@
     "key": "otomotif",
     "label": "Otomotif",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -690,7 +927,6 @@
     "key": "umkm",
     "label": "UMKM",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -738,7 +974,6 @@
     "key": "drama",
     "label": "Drama",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -821,7 +1056,6 @@
     "key": "ilustrasi",
     "label": "Ilustrasi",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -879,7 +1113,6 @@
     "key": "lifestyle",
     "label": "Lifestyle",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -932,7 +1165,6 @@
     "key": "sport",
     "label": "Sport",
     "portrait": true,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -970,7 +1202,6 @@
     "key": "animation",
     "label": "Animation",
     "portrait": false,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -1003,7 +1234,6 @@
     "key": "music",
     "label": "Music",
     "portrait": false,
-    "viewAllUrl": "https://adeeekoswara.wistia.com/home",
     "items": [
       {
         "type": "wistia",
@@ -1034,12 +1264,11 @@
     const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
     const ICON_PAUSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
 
+
     const state = {
       activeIdx: {},
       muted: true,
-      playingCard: null, // { catKey, idx } — STRICTLY 1 active video globally
-      pausedByUser: false,
-      hasSwiped: false,
+      playingCard: null,
       focusedDeckKey: CATEGORIES[0].key
     };
     CATEGORIES.forEach(c => { state.activeIdx[c.key] = 0; });
@@ -1050,7 +1279,7 @@
     function buildWistiaSrc(id, muted) {
       const params = [
         "autoPlay=true",
-        "endVideoBehavior=loop",
+        "endVideoBehavior=default",
         "playsinline=true",
         "silentAutoPlay=allow",
         `muted=${muted ? "true" : "false"}`,
@@ -1066,7 +1295,6 @@
       return `https://fast.wistia.net/embed/iframe/${id}?${params}`;
     }
 
-    // Build all decks ONCE (zero DOM wipe on swipe = pure 60fps)
     function initDOM() {
       main.innerHTML = CATEGORIES.map((cat, catIndex) => {
         const cardsHtml = cat.items.map((item, idx) => `
@@ -1075,18 +1303,13 @@
             <div class="card-gesture-layer" data-gesture-cat="${cat.key}" data-gesture-idx="${idx}"></div>
             <div class="tap-flash" aria-hidden="true"></div>
             <button class="mute-btn" type="button" data-mute-btn="1" aria-label="Suara">${ICON_MUTED}</button>
-            <div class="card-progress"><div class="card-progress-fill"></div></div>
           </div>
         `).join("");
 
         return `
           <section class="stack-section" id="sec-${cat.key}" data-section-cat="${cat.key}">
             <div class="stack-head">
-              <div class="capsule-wrap">
-                <span class="capsule">${cat.label}</span>
-                <span class="count-badge">${cat.items.length} video</span>
-              </div>
-              <a class="view-all" href="${cat.viewAllUrl}" target="_blank" rel="noopener">View All →</a>
+              <span class="capsule">${cat.label}</span>
             </div>
             <div class="hdeck-viewport ${cat.portrait ? "portrait" : ""}" data-deck-cat="${cat.key}" tabindex="0" aria-label="Deck ${cat.label}">
               <button class="edge-chevron prev" data-chev-cat="${cat.key}" data-chev-dir="-1" type="button" aria-label="Sebelumnya">
@@ -1099,9 +1322,7 @@
             </div>
             <div class="slide-pill-wrap">
               <div class="slide-track"><div class="slide-thumb"></div></div>
-              <span class="slide-label">1 / ${cat.items.length}</span>
             </div>
-            <div class="swipe-hint">← geser kartu · ketuk untuk play/pause →</div>
           </section>
         `;
       }).join("");
@@ -1116,17 +1337,15 @@
           cards: Array.from(deck.querySelectorAll(".frame")),
           prevBtn: deck.querySelector(".edge-chevron.prev"),
           nextBtn: deck.querySelector(".edge-chevron.next"),
-          thumb: sec.querySelector(".slide-thumb"),
-          label: sec.querySelector(".slide-label"),
-          hint: sec.querySelector(".swipe-hint")
+          thumb: sec.querySelector(".slide-thumb")
         };
         updateDeckLayout(cat.key);
       });
 
       const dl = document.getElementById("drawerList");
       dl.innerHTML = CATEGORIES.map(c =>
-        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}"><span>${c.label}</span><span>${c.items.length}</span></a>`
-      ).join("") + `<a class="drawer-item" href="https://adeeekoswara.blogspot.com/" target="_blank" rel="noopener"><span>Arsip Lengkap Blogger</span><span>400+ →</span></a>`;
+        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}">${c.label}</a>`
+      ).join("");
     }
 
     function updateDeckLayout(catKey) {
@@ -1150,8 +1369,8 @@
         const tx = offset * 44;
         const sc = isFront ? 1 : Math.max(0.76, 1 - abs * 0.12);
         const rot = offset * -1.5;
-        const bright = isFront ? 1 : Math.max(0.32, 0.64 - (abs - 1) * 0.2);
-        const op = isFront ? 1 : Math.max(0.55, 0.88 - (abs - 1) * 0.22);
+        const bright = isFront ? 1 : Math.max(0.38, 0.72 - (abs - 1) * 0.18);
+        const op = isFront ? 1 : Math.max(0.62, 0.90 - (abs - 1) * 0.18);
 
         card.classList.remove("is-hidden");
         card.classList.toggle("is-front", isFront);
@@ -1164,33 +1383,19 @@
       ref.prevBtn.classList.toggle("hidden", activeIdx <= 0);
       ref.nextBtn.classList.toggle("hidden", activeIdx >= total - 1);
 
-      const thumbW = Math.max(12, 100 / total);
+      const thumbW = Math.max(14, 100 / total);
       const maxShift = total > 1 ? ((activeIdx / (total - 1)) * (100 - thumbW)) : 0;
       ref.thumb.style.width = `${thumbW}%`;
       ref.thumb.style.transform = `translateX(${maxShift * (100 / thumbW)}%)`;
-      ref.label.textContent = `${activeIdx + 1} / ${total}`;
-      ref.hint.classList.toggle("fade-out", state.hasSwiped);
     }
 
-    // Stop ALL media everywhere except optional target card
     function stopAllExcept(keepCatKey, keepIdx) {
       document.querySelectorAll(".frame").forEach(card => {
         const cKey = card.dataset.cat;
         const cIdx = parseInt(card.dataset.idx, 10);
         if (cKey === keepCatKey && cIdx === keepIdx) return;
-
-        const vid = card.querySelector("video.inline-video");
-        if (vid) {
-          vid.pause();
-          vid.removeAttribute("src");
-          vid.load();
-          vid.remove();
-        }
         const ifr = card.querySelector("iframe.inline-iframe");
         if (ifr) ifr.remove();
-
-        const bar = card.querySelector(".card-progress-fill");
-        if (bar) bar.style.width = "0%";
         card.classList.remove("is-playing");
       });
     }
@@ -1211,7 +1416,6 @@
       el._timer = setTimeout(() => el.classList.remove("show"), 420);
     }
 
-    // Strictly play ONLY 1 video inline + loop
     function playCardInline(catKey, idx) {
       const ref = deckRefs[catKey];
       if (!ref) return;
@@ -1221,45 +1425,18 @@
 
       stopAllExcept(catKey, idx);
       state.playingCard = { catKey, idx };
-      state.pausedByUser = false;
       card.classList.add("is-playing");
 
-      if (item.type === "mp4") {
-        let vid = card.querySelector("video.inline-video");
-        if (!vid) {
-          vid = document.createElement("video");
-          vid.className = "inline-video";
-          vid.src = item.src;
-          vid.poster = item.poster || "";
-          vid.loop = true;
-          vid.playsInline = true;
-          vid.setAttribute("playsinline", "");
-          vid.setAttribute("webkit-playsinline", "");
-          vid.preload = "auto";
-          vid.muted = state.muted;
-          vid.addEventListener("timeupdate", () => {
-            if (!vid.duration) return;
-            const bar = card.querySelector(".card-progress-fill");
-            if (bar) bar.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
-          });
-          card.appendChild(vid);
-        } else {
-          vid.muted = state.muted;
-        }
-        const p = vid.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      } else if (item.type === "wistia") {
-        let ifr = card.querySelector("iframe.inline-iframe");
-        const targetSrc = buildWistiaSrc(item.id, state.muted);
-        if (!ifr || ifr.getAttribute("src") !== targetSrc) {
-          if (ifr) ifr.remove();
-          ifr = document.createElement("iframe");
-          ifr.className = "inline-iframe";
-          ifr.src = targetSrc;
-          ifr.allow = "autoplay; fullscreen; picture-in-picture";
-          ifr.setAttribute("allowtransparency", "true");
-          card.appendChild(ifr);
-        }
+      let ifr = card.querySelector("iframe.inline-iframe");
+      const targetSrc = buildWistiaSrc(item.id, state.muted);
+      if (!ifr || ifr.getAttribute("src") !== targetSrc) {
+        if (ifr) ifr.remove();
+        ifr = document.createElement("iframe");
+        ifr.className = "inline-iframe";
+        ifr.src = targetSrc;
+        ifr.allow = "autoplay; fullscreen; picture-in-picture";
+        ifr.setAttribute("allowtransparency", "true");
+        card.appendChild(ifr);
       }
       syncMuteButtons();
     }
@@ -1267,45 +1444,20 @@
     function togglePlayPause(catKey, idx) {
       const ref = deckRefs[catKey];
       const card = ref.cards[idx];
-      const item = ref.cat.items[idx];
-      if (!card || !item) return;
-
-      // If another card was playing, switch strictly to this one
+      if (!card) return;
       if (!state.playingCard || state.playingCard.catKey !== catKey || state.playingCard.idx !== idx) {
         playCardInline(catKey, idx);
         flashIcon(card, ICON_PLAY);
         return;
       }
-
-      if (item.type === "mp4") {
-        const vid = card.querySelector("video.inline-video");
-        if (!vid) {
-          playCardInline(catKey, idx);
-          flashIcon(card, ICON_PLAY);
-          return;
-        }
-        if (vid.paused) {
-          vid.play().catch(() => {});
-          state.pausedByUser = false;
-          card.classList.add("is-playing");
-          flashIcon(card, ICON_PLAY);
-        } else {
-          vid.pause();
-          state.pausedByUser = true;
-          card.classList.remove("is-playing");
-          flashIcon(card, ICON_PAUSE);
-        }
-      } else if (item.type === "wistia") {
-        const ifr = card.querySelector("iframe.inline-iframe");
-        if (ifr) {
-          ifr.remove();
-          state.pausedByUser = true;
-          card.classList.remove("is-playing");
-          flashIcon(card, ICON_PAUSE);
-        } else {
-          playCardInline(catKey, idx);
-          flashIcon(card, ICON_PLAY);
-        }
+      const ifr = card.querySelector("iframe.inline-iframe");
+      if (ifr) {
+        ifr.remove();
+        card.classList.remove("is-playing");
+        flashIcon(card, ICON_PAUSE);
+      } else {
+        playCardInline(catKey, idx);
+        flashIcon(card, ICON_PLAY);
       }
     }
 
@@ -1314,24 +1466,10 @@
       syncMuteButtons();
       const ref = deckRefs[catKey];
       const card = ref.cards[idx];
-      const item = ref.cat.items[idx];
-      if (!card || !item) return;
-
-      // Ensure only this card plays when user toggles sound
-      if (item.type === "mp4") {
-        const vid = card.querySelector("video.inline-video");
-        if (vid) {
-          vid.muted = state.muted;
-          if (vid.paused) vid.play().catch(() => {});
-        } else {
-          playCardInline(catKey, idx);
-        }
-      } else if (item.type === "wistia") {
-        // Reload Wistia inline iframe cleanly with new muted state
-        const ifr = card.querySelector("iframe.inline-iframe");
-        if (ifr) ifr.remove();
-        playCardInline(catKey, idx);
-      }
+      if (!card) return;
+      const ifr = card.querySelector("iframe.inline-iframe");
+      if (ifr) ifr.remove();
+      playCardInline(catKey, idx);
     }
 
     function goTo(catKey, idx, autoPlay = true) {
@@ -1339,7 +1477,6 @@
       if (!ref) return;
       const clamped = Math.max(0, Math.min(ref.cat.items.length - 1, idx));
       state.activeIdx[catKey] = clamped;
-      state.hasSwiped = true;
       state.focusedDeckKey = catKey;
       updateDeckLayout(catKey);
       if (autoPlay) playCardInline(catKey, clamped);
@@ -1381,13 +1518,17 @@
         drag.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
       }
       if (drag.axis !== "x") return;
+      if (e.cancelable) e.preventDefault();
 
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         if (!drag) return;
-        const pct = (drag.dx / Math.max(1, drag.deck.clientWidth)) * 100;
         const ref = deckRefs[drag.catKey];
         const activeIdx = state.activeIdx[drag.catKey];
+        const maxIdx = ref.cat.items.length - 1;
+        const atEdge = (activeIdx === 0 && drag.dx > 0) || (activeIdx === maxIdx && drag.dx < 0);
+        const effDx = atEdge ? drag.dx * 0.26 : drag.dx;
+        const pct = (effDx / Math.max(1, drag.deck.clientWidth)) * 100;
 
         ref.cards.forEach((card, idx) => {
           const offset = idx - activeIdx;
@@ -1408,35 +1549,30 @@
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       const { catKey, dx, axis, card, startTime, deck } = drag;
       const elapsed = Math.max(1, performance.now() - startTime);
-      const velocity = dx / elapsed; // px/ms
+      const velocity = dx / elapsed;
       deckRefs[catKey].cards.forEach(c => c.classList.remove("dragging"));
       try { deck.releasePointerCapture(drag.pointerId); } catch (_) {}
       drag = null;
 
       if (axis === "x") {
         const cur = state.activeIdx[catKey];
-        if (dx < -48 || velocity < -0.35) goTo(catKey, cur + 1, true);
-        else if (dx > 48 || velocity > 0.35) goTo(catKey, cur - 1, true);
+        if (dx < -38 || velocity < -0.25) goTo(catKey, cur + 1, true);
+        else if (dx > 38 || velocity > 0.25) goTo(catKey, cur - 1, true);
         else updateDeckLayout(catKey);
         return;
       }
 
-      // Tap (no horizontal drag)
       if (axis === null && card) {
         const idx = parseInt(card.dataset.idx, 10);
         const cur = state.activeIdx[catKey];
-        if (idx !== cur) {
-          goTo(catKey, idx, true);
-        } else {
-          togglePlayPause(catKey, idx);
-        }
+        if (idx !== cur) goTo(catKey, idx, true);
+        else togglePlayPause(catKey, idx);
       }
     }
 
     window.addEventListener("pointerup", finishDrag);
     window.addEventListener("pointercancel", finishDrag);
 
-    // Button clicks (chevrons & mute pill)
     main.addEventListener("click", (e) => {
       const muteBtn = e.target.closest("[data-mute-btn]");
       if (muteBtn) {
@@ -1454,24 +1590,14 @@
       }
     });
 
-    // Keyboard arrow support on focused deck
     main.addEventListener("keydown", (e) => {
       const deck = e.target.closest("[data-deck-cat]");
       if (!deck) return;
       const k = deck.dataset.deckCat;
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        goTo(k, state.activeIdx[k] + 1, true);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        goTo(k, state.activeIdx[k] - 1, true);
-      } else if (e.key === " ") {
-        e.preventDefault();
-        togglePlayPause(k, state.activeIdx[k]);
-      }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(k, state.activeIdx[k] + 1, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(k, state.activeIdx[k] - 1, true); }
+      else if (e.key === " ") { e.preventDefault(); togglePlayPause(k, state.activeIdx[k]); }
     });
-
-
 
     // Category Drawer
     const drawer = document.getElementById("drawer");
@@ -1489,33 +1615,46 @@
       if (e.target === drawer) drawer.classList.remove("open");
     });
 
-    // Draggable Floating Note #fnote
-    const fnote = document.getElementById("fnote");
-    let fnDrag = null;
-    fnote.addEventListener("pointerdown", (e) => {
-      const r = fnote.getBoundingClientRect();
-      fnDrag = { ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false };
-      try { fnote.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    fnote.addEventListener("pointermove", (e) => {
-      if (!fnDrag) return;
-      fnDrag.moved = true;
-      fnote.style.left = `${e.clientX - fnDrag.ox}px`;
-      fnote.style.top = `${e.clientY - fnDrag.oy}px`;
-      fnote.style.transform = "none";
-    });
-    fnote.addEventListener("pointerup", () => {
-      if (fnDrag && !fnDrag.moved) fnote.classList.toggle("collapsed");
-      fnDrag = null;
+    // Needs Templates Drawer -> direct WhatsApp with prefilled message
+    const NEEDS_TEMPLATES = [
+      { label: "Video Properti", msg: "Halo Ade, saya ingin buat video Properti / Interior. Bisa info harga & estimasi?" },
+      { label: "Iklan Otomotif", msg: "Halo Ade, saya ingin buat video iklan Otomotif. Bisa info harga & konsep?" },
+      { label: "Promo UMKM", msg: "Halo Ade, saya ingin buat video promo UMKM / produk. Bisa info paket & harga?" },
+      { label: "Drama / Cerita AI", msg: "Halo Ade, saya ingin buat video Drama / Storyboard AI. Bisa diskusi konsep & harga?" },
+      { label: "Ilustrasi / Edukasi", msg: "Halo Ade, saya ingin buat video Ilustrasi / Edukasi. Bisa info harga?" },
+      { label: "Lifestyle & Brand", msg: "Halo Ade, saya ingin buat video Lifestyle / Branding bisnis. Bisa info paketnya?" },
+      { label: "Sport / Action", msg: "Halo Ade, saya ingin buat video Sport / Action. Bisa info harga & durasi?" },
+      { label: "Animasi / Motion", msg: "Halo Ade, saya ingin buat video Animasi / Motion. Bisa info harga?" },
+      { label: "Music Video", msg: "Halo Ade, saya ingin buat Music Video / klip visual AI. Bisa info harga?" },
+      { label: "Tanya Harga / Konsultasi Ide Lainnya", msg: "Halo Ade, saya mau konsultasi kebutuhan video & tanya harga produksi.", full: true }
+    ];
+    const needsDrawer = document.getElementById("needsDrawer");
+    const needsGrid = document.getElementById("needsGrid");
+    needsGrid.innerHTML = NEEDS_TEMPLATES.map(t => {
+      const href = `https://wa.me/6281224937647?text=${encodeURIComponent(t.msg)}`;
+      return `<a class="need-chip ${t.full ? "full" : ""}" href="${href}" target="_blank" rel="noopener"><span>${t.label}</span><span class="arrow">→</span></a>`;
+    }).join("");
+    document.getElementById("openNeeds").addEventListener("click", () => needsDrawer.classList.add("open"));
+    document.getElementById("closeNeeds").addEventListener("click", () => needsDrawer.classList.remove("open"));
+    needsDrawer.addEventListener("click", (e) => {
+      if (e.target === needsDrawer || e.target.closest(".need-chip")) needsDrawer.classList.remove("open");
     });
 
-    // Init & autoplay first card inline (muted, looped) + subtle nudge
+    // Floating Price Note expand / collapse (non-closable)
+    const fnoteEl = document.getElementById("fnote");
+    const fnoteToggleBtn = document.getElementById("fnoteToggle");
+    fnoteToggleBtn.addEventListener("click", () => {
+      const exp = fnoteEl.classList.toggle("expanded");
+      fnoteToggleBtn.textContent = exp ? "Ciutkan" : "Perlebar";
+    });
+
+    // Init & autoplay first card inline (muted, looped)
     initDOM();
     const firstCard = deckRefs[CATEGORIES[0].key] && deckRefs[CATEGORIES[0].key].cards[0];
     if (firstCard) firstCard.classList.add("nudge-once");
     playCardInline(CATEGORIES[0].key, 0);
 
-    // Auto-switch active playing video to the deck most visible on screen (AFTER initDOM!)
+    // Auto-switch active playing video on scroll (AFTER initDOM!)
     const visibleRatios = {};
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
