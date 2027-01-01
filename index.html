@@ -842,8 +842,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
+      justify-content: flex-start;
+      padding-top: max(70px, calc(env(safe-area-inset-top) + 62px));
+      gap: 4px;
       pointer-events: none;
       opacity: 1;
       transition: opacity 0.34s ease;
@@ -854,8 +855,8 @@
     }
     .sg-stage {
       position: relative;
-      width: 140px;
-      height: 140px;
+      width: 124px;
+      height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -876,7 +877,7 @@
       width: 28px;
       height: 28px;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(255, 59, 48, 0.92);
       opacity: 0;
       transform: scale(0.45);
       animation: swipeGuideRipple 2.8s ease-in-out infinite;
@@ -889,7 +890,7 @@
     }
     .sg-text {
       text-align: center;
-      color: #ffffff;
+      color: #ff3b30;
       font-size: 13px;
       font-weight: 600;
       line-height: 1.5;
@@ -970,6 +971,434 @@
       font-weight: 600;
       background: rgba(37, 211, 102, 0.16);
       border-color: rgba(37, 211, 102, 0.42);
+    }
+
+    /* === v3 Upgrade Bundle (WebView-safe: zero will-change/preserve-3d/inner blur) === */
+    @keyframes skelShimmer {
+      0% { background-position: 180% 0; }
+      100% { background-position: -80% 0; }
+    }
+    .frame img.poster:not(.is-ready) {
+      background: linear-gradient(110deg, #0e111a 28%, #1e2436 48%, #0e111a 68%);
+      background-size: 220% 100%;
+      animation: skelShimmer 1.45s linear infinite;
+    }
+    .frame img.poster.is-ready {
+      background: #0b0c10;
+      animation: none;
+    }
+
+    /* Expand icon button top-right of active card */
+    .card-expand-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 9;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(10, 10, 14, 0.78);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .frame.is-front .card-expand-btn { display: inline-flex; }
+    .card-expand-btn:active { transform: scale(0.92); }
+
+    /* Compact micro-label top-left of active card */
+    .card-micro-tag {
+      position: absolute;
+      top: 11px;
+      left: 10px;
+      z-index: 8;
+      display: none;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #f3f4f6;
+      background: rgba(10, 10, 14, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+    .frame.is-front .card-micro-tag { display: inline-flex; }
+    .card-micro-tag.is-feat {
+      color: #fef3c7;
+      border-color: rgba(251, 191, 36, 0.58);
+      background: rgba(120, 53, 15, 0.72);
+    }
+    .card-micro-tag.is-new {
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.58);
+      background: rgba(12, 74, 110, 0.74);
+    }
+
+    /* "Pesan Gaya Seperti Ini" button shown inside active Wishlist deck */
+    .wl-wa-cta {
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 62;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+    }
+    .stack-section.is-wishlist.is-active-deck .wl-wa-cta { display: inline-flex; }
+
+    /* In-Page Full Expand / Cinema Overlay (1080p) */
+    #cinema-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(5, 6, 10, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    #cinema-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .cinema-sheet {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 560px;
+      transform: scale(0.92);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cinema-modal.open .cinema-sheet { transform: scale(1); }
+    .cinema-close {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 995;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 59, 48, 0.65);
+      background: rgba(255, 59, 48, 0.26);
+      color: #ff3b30;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .cinema-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0b0c10;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      max-height: 70vh;
+      max-width: 92vw;
+    }
+    .cinema-frame.ar-9-16 { height: 70vh; aspect-ratio: 9 / 16; width: auto; max-width: 92vw; }
+    .cinema-frame.ar-3-4  { height: 68vh; aspect-ratio: 3 / 4; width: auto; max-width: 92vw; }
+    .cinema-frame.ar-4-3  { width: min(92vw, 520px); aspect-ratio: 4 / 3; height: auto; }
+    .cinema-frame.ar-16-9 { width: min(94vw, 560px); aspect-ratio: 16 / 9; height: auto; }
+    .cinema-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .cinema-slot {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: transparent;
+    }
+    .cinema-slot .wistia_embed,
+    .cinema-slot iframe,
+    .cinema-slot video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+    .cinema-mute {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(10,10,14,0.80);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .cinema-q-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(10,10,14,0.78);
+      border: 1px solid rgba(255,255,255,0.24);
+      pointer-events: none;
+    }
+    .cinema-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 420px;
+    }
+    .cinema-btn {
+      flex: 1 1 150px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .cinema-btn.wa {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.30);
+    }
+    .cinema-btn.share {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .cinema-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(243, 244, 246, 0.88);
+      text-align: center;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #share-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 1000;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.94);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* === Tight Classic Collage View + View All Pill === */
+    .stack-view-all {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      z-index: 66;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #f3f4f6;
+      background: rgba(12, 14, 20, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .stack-section.is-active-deck .stack-view-all { display: inline-flex; }
+    .stack-view-all:active { transform: translateY(-50%) scale(0.93); }
+    @media (max-width: 640px) {
+      .stack-view-all {
+        right: 8px;
+        padding: 4px 8px;
+        font-size: 9.8px;
+      }
+    }
+
+    #collage-view {
+      position: fixed;
+      inset: 0;
+      z-index: 840;
+      background: #07080d;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 0.26s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #collage-view.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .collage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(12px, env(safe-area-inset-top)) 12px 10px;
+      background: rgba(10, 12, 18, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      flex-shrink: 0;
+    }
+    .collage-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .collage-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f3f4f6;
+      letter-spacing: -0.01em;
+    }
+    .collage-sub {
+      font-size: 10.5px;
+      color: rgba(243, 244, 246, 0.62);
+      font-weight: 500;
+    }
+    .collage-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .collage-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 5px max(126px, calc(env(safe-area-inset-bottom) + 118px));
+    }
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    @media (min-width: 680px) {
+      .collage-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 4px;
+      }
+    }
+    @keyframes tilePopIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .collage-tile {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #10131c;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      cursor: pointer;
+      padding: 0;
+      display: block;
+      animation: tilePopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .collage-tile:active { transform: scale(0.96); }
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .collage-tile img:not(.is-ready) {
+      background: linear-gradient(110deg, #0e111a 28%, #1e2436 48%, #0e111a 68%);
+      background-size: 220% 100%;
+      animation: skelShimmer 1.45s linear infinite;
+    }
+    .collage-tile-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: rgba(8, 10, 14, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      pointer-events: none;
+    }
+    .collage-tile-tag.is-feat {
+      color: #fef3c7;
+      border-color: rgba(251, 191, 36, 0.58);
+      background: rgba(120, 53, 15, 0.78);
+    }
+    .collage-tile-tag.is-new {
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.58);
+      background: rgba(12, 74, 110, 0.78);
     }
   </style>
 </head>
@@ -1077,19 +1506,59 @@
 
   <!-- First-open Swipe Guide Overlay (Option 2: Finger Gesture + Ripple, 80% Transparent) -->
   <div id="swipe-guide" aria-hidden="true">
-    <div class="sg-stage">
-      <div class="sg-mover">
-        <span class="sg-ripple"></span>
-        <svg class="sg-hand" viewBox="0 0 24 24" fill="#ffffff" stroke="rgba(0,0,0,0.42)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M10.5 3.5a1.5 1.5 0 0 1 3 0V11h.6a1.5 1.5 0 0 1 1.5 1.1l.2.5h.6a1.5 1.5 0 0 1 1.5 1.2l.2.6h.3a1.5 1.5 0 0 1 1.5 1.5v1.6c0 2.9-2.1 5-5 5h-2.8c-1.8 0-3.4-.9-4.4-2.4l-2.6-3.9a1.4 1.4 0 0 1 2.2-1.7l1.8 1.5V3.5z"/>
-        </svg>
-      </div>
-    </div>
     <div class="sg-text">
       Geser kiri/kanan: video<br />
       Atas/bawah: kategori
     </div>
+    <div class="sg-stage">
+      <div class="sg-mover">
+        <span class="sg-ripple"></span>
+        <svg class="sg-hand" viewBox="0 0 24 24" fill="#ff3b30" stroke="rgba(0,0,0,0.65)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M10.5 3.5a1.5 1.5 0 0 1 3 0V11h.6a1.5 1.5 0 0 1 1.5 1.1l.2.5h.6a1.5 1.5 0 0 1 1.5 1.2l.2.6h.3a1.5 1.5 0 0 1 1.5 1.5v1.6c0 2.9-2.1 5-5 5h-2.8c-1.8 0-3.4-.9-4.4-2.4l-2.6-3.9a1.4 1.4 0 0 1 2.2-1.7l1.8 1.5V3.5z"/>
+        </svg>
+      </div>
+    </div>
   </div>
+
+  <!-- Tight Classic Collage View Overlay -->
+  <div id="collage-view" role="dialog" aria-modal="true" aria-label="Daftar Kolase Kategori">
+    <div class="collage-head">
+      <div class="collage-title-wrap">
+        <div class="collage-title" id="collageTitle">Kategori</div>
+        <div class="collage-sub" id="collageSub">Ketuk video untuk kembali ke swipe</div>
+      </div>
+      <button class="collage-close" id="collageClose" type="button" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="collage-scroll" id="collageScroll">
+      <div class="collage-grid" id="collageGrid"></div>
+    </div>
+  </div>
+
+  <!-- In-Page Full Expand / Cinema Overlay (1080p) -->
+  <div id="cinema-modal" role="dialog" aria-modal="true" aria-label="Mode Layar Penuh">
+    <button class="cinema-close" id="cinemaClose" type="button" aria-label="Tutup">&times;</button>
+    <div class="cinema-sheet">
+      <div class="cinema-frame ar-9-16" id="cinemaFrame">
+        <img class="cinema-poster" id="cinemaPoster" src="" alt="" />
+        <div class="cinema-slot" id="cinemaSlot"></div>
+        <span class="cinema-q-badge" id="cinemaQBadge">1080p</span>
+        <button class="cinema-mute" id="cinemaMute" type="button" aria-label="Suara"></button>
+      </div>
+      <div class="cinema-meta" id="cinemaMeta"></div>
+      <div class="cinema-actions">
+        <a class="cinema-btn wa" id="cinemaWaBtn" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.01 4C9.38 4 4 9.38 4 16.01c0 2.12.55 4.19 1.6 6.02L4 28l6.13-1.6a11.96 11.96 0 0 0 5.88 1.5c6.63 0 12.01-5.38 12.01-12.01C28.02 9.38 22.64 4 16.01 4zm6.97 17.07c-.29.82-1.71 1.58-2.36 1.68-.6.09-1.36.13-2.19-.14-.5-.16-1.15-.37-1.98-.73-3.48-1.5-5.75-5.02-5.93-5.26-.17-.23-1.42-1.89-1.42-3.6 0-1.72.9-2.56 1.22-2.91.32-.35.7-.44.93-.44.23 0 .47 0 .67.01.22.01.5-.08.79.6.29.7.99 2.41 1.08 2.59.09.17.15.38.03.61-.12.23-.17.38-.35.58-.17.2-.36.45-.52.61-.17.17-.35.36-.15.7.2.35.9 1.49 1.94 2.41 1.33 1.19 2.45 1.56 2.8 1.73.35.17.55.15.76-.09.2-.23.87-1.02 1.1-1.37.23-.35.47-.29.79-.17.32.12 2.04.96 2.39 1.14.35.17.58.26.67.41.09.15.09.84-.2 1.66z"/></svg>
+          Tertarik membuat video seperti ini
+        </a>
+        <button class="cinema-btn share" id="cinemaShareBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Bagikan
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="share-toast" role="status">Link video berhasil disalin!</div>
+
 
   <script>
     const CATEGORIES = [
@@ -2141,6 +2610,107 @@
     const main = document.getElementById("top");
     let scrollIO = null;
 
+    function haptic(ms = 10) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
+    }
+
+    function showShareToast(msg = "Link video berhasil disalin!") {
+      const t = document.getElementById("share-toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function buildWishlistWaUrl(items) {
+      const lines = (items || []).slice(0, 12).map((it, i) => `${i + 1}. ${it.title || it.id}`);
+      const msg = `Halo Ade, saya tertarik dengan gaya video dari Wishlist saya:\n${lines.join("\n")}\nBisa info estimasi harga & proses produksinya?`;
+      return `https://wa.me/6281224937647?text=${encodeURIComponent(msg)}`;
+    }
+
+    function findVideoById(vid) {
+      for (const c of displayCats) {
+        if (c.isWishlist || c.isRecent) continue;
+        const idx = c.items.findIndex(it => it.id === vid);
+        if (idx >= 0) return { cat: c, item: c.items[idx], idx };
+      }
+      for (const c of CATEGORIES) {
+        const idx = c.items.findIndex(it => it.id === vid);
+        if (idx >= 0) return { cat: c, item: c.items[idx], idx };
+      }
+      return null;
+    }
+
+    let cinemaState = { id: null, handle: null, url: "" };
+
+    function openCinemaMode(vid, catKeyHint) {
+      const found = findVideoById(vid);
+      if (!found) return;
+      const { cat, item } = found;
+      haptic(12);
+
+      // Pause inline deck player cleanly
+      stopAllExcept("__none__", -1);
+      state.playingCard = null;
+
+      const modal = document.getElementById("cinema-modal");
+      const frame = document.getElementById("cinemaFrame");
+      const poster = document.getElementById("cinemaPoster");
+      const slot = document.getElementById("cinemaSlot");
+      const meta = document.getElementById("cinemaMeta");
+      const waBtn = document.getElementById("cinemaWaBtn");
+      const muteBtn = document.getElementById("cinemaMute");
+
+      const arCls = item.ar || (cat.portrait ? "ar-9-16" : "ar-16-9");
+      frame.className = `cinema-frame ${arCls}`;
+      poster.src = item.poster || "";
+      const cleanTitle = (item.title || "Video Portofolio").replace(/\.mp4$/i, "");
+      const shareUrl = `https://adeeekoswara.github.io/?v=${encodeURIComponent(item.id)}`;
+      meta.textContent = `${cat.label} · ${cleanTitle}`;
+      waBtn.href = `https://wa.me/6281224937647?text=${encodeURIComponent(`Halo Ade, saya tertarik membuat video seperti ini: "${cleanTitle}" (${cat.label}) ${shareUrl} — bisa info harga & estimasi?`)}`;
+      muteBtn.innerHTML = state.muted ? ICON_MUTED : ICON_SOUND;
+
+      cinemaState = { id: item.id, handle: null, url: shareUrl, title: cleanTitle, catLabel: cat.label };
+
+      slot.innerHTML = "";
+      const el = document.createElement("div");
+      el.className = `wistia_embed wistia_async_${item.id} autoPlay=true endVideoBehavior=default playsinline=true muted=${state.muted ? "true" : "false"} silentAutoPlay=false controlsVisibleOnLoad=false playbar=true fullscreenButton=false smallPlayButton=false volumeControl=false settingsControl=false qualityControl=false qualityMax=1080 qualityMin=1080 seo=false videoFoam=false`;
+      el.style.width = "100%";
+      el.style.height = "100%";
+      slot.appendChild(el);
+
+      window._wq.push({
+        id: item.id,
+        onReady: function(video) {
+          if (cinemaState.id !== item.id) { try { video.pause(); } catch (_) {} return; }
+          cinemaState.handle = video;
+          try { if (typeof video.videoQuality === "function") video.videoQuality(1080); } catch (_) {}
+          try {
+            if (state.muted) video.mute();
+            else { video.unmute(); video.volume(1); }
+            video.play();
+          } catch (_) {}
+        }
+      });
+
+      modal.classList.add("open");
+      try { history.replaceState(null, "", `?v=${encodeURIComponent(item.id)}`); } catch (_) {}
+    }
+
+    function closeCinemaMode() {
+      const modal = document.getElementById("cinema-modal");
+      const slot = document.getElementById("cinemaSlot");
+      if (cinemaState.handle) {
+        try { cinemaState.handle.pause(); } catch (_) {}
+      }
+      cinemaState = { id: null, handle: null, url: "" };
+      if (slot) slot.innerHTML = "";
+      if (modal) modal.classList.remove("open");
+      try { history.replaceState(null, "", location.pathname + (state.focusedDeckKey ? `#${state.focusedDeckKey}` : "")); } catch (_) {}
+      playCardInline(state.focusedDeckKey, state.activeIdx[state.focusedDeckKey] || 0);
+    }
+
     function buildDecks(autoPlayCurrent = false) {
       displayCats = getDisplayCategories();
       displayCats.forEach(c => {
@@ -2155,15 +2725,35 @@
       if (scrollIO) { scrollIO.disconnect(); scrollIO = null; }
       Object.keys(deckRefs).forEach(k => delete deckRefs[k]);
 
+      // Smart 25% initial thumbnail budget (remaining ~75% load on swipe)
+      const BLANK_PX = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+      const totalVids = displayCats.reduce((sum, c) => sum + c.items.length, 0);
+      const eagerBudget = Math.min(totalVids, 14);
+      const eagerSet = new Set();
+      for (let ci = 0; ci < displayCats.length && eagerSet.size < eagerBudget; ci++) {
+        for (let ii = 0; ii < Math.min(3, displayCats[ci].items.length) && eagerSet.size < eagerBudget; ii++) {
+          eagerSet.add(`${displayCats[ci].key}:${ii}`);
+        }
+      }
+      for (let ci = 0; ci < displayCats.length && eagerSet.size < eagerBudget; ci++) {
+        for (let ii = 3; ii < displayCats[ci].items.length && eagerSet.size < eagerBudget; ii++) {
+          eagerSet.add(`${displayCats[ci].key}:${ii}`);
+        }
+      }
+
       main.innerHTML = displayCats.map((cat, catIndex) => {
         const cardsHtml = cat.items.map((item, idx) => {
           const liked = wishlistIds.includes(item.id);
           return `
             <div class="frame ${item.ar || (cat.portrait ? "ar-9-16" : "ar-16-9")}" data-cat="${cat.key}" data-idx="${idx}" data-vid="${item.id}">
-              <img class="poster" src="${item.poster || ""}" alt="" loading="eager" decoding="async" fetchpriority="${catIndex === 0 && idx === 0 ? "high" : "low"}" draggable="false" />
+              <img class="poster ${eagerSet.has(`${cat.key}:${idx}`) ? "is-loading" : ""}" src="${eagerSet.has(`${cat.key}:${idx}`) ? (item.poster || BLANK_PX) : BLANK_PX}" data-src="${item.poster || ""}" alt="" loading="eager" decoding="async" fetchpriority="${catIndex === 0 && idx === 0 ? "high" : "low"}" onload="if(this.src.indexOf('data:image')!==0)this.classList.add('is-ready')" draggable="false" />
               <div class="wistia-slot" data-slot-for="${item.id}"></div>
               <div class="card-gesture-layer"></div>
               <div class="tap-flash" aria-hidden="true"></div>
+              <span class="card-micro-tag ${item.featured ? "is-feat" : (item.addedAt ? "is-new" : "")}">${item.featured ? "&#9733; Pilihan" : (item.addedAt ? "BARU" : ((item.ar || "ar-9-16").replace("ar-", "").replace("-", ":")))}</span>
+              <button class="card-expand-btn" type="button" data-expand-id="${item.id}" data-expand-cat="${cat.key}" aria-label="Perbesar 1080p">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
               <button class="card-ctrl-btn like-btn ${liked ? "liked" : ""}" type="button" data-like-id="${item.id}" aria-label="Simpan ke Wishlist">${ICON_HEART}</button>
               <button class="card-ctrl-btn mute-btn" type="button" data-mute-btn="1" aria-label="Suara">${state.muted ? ICON_MUTED : ICON_SOUND}</button>
             </div>
@@ -2175,6 +2765,7 @@
             <div class="stack-head">
               <span class="capsule ${cat.isWishlist ? "wish-pill" : (cat.isRecent ? "recent-pill" : "")}">${cat.isWishlist ? "&#9829; Wishlist" : cat.label}</span>
             </div>
+            <button class="stack-view-all" type="button" data-view-all="${cat.key}" aria-label="Lihat semua ${cat.label}">View All &#8594;</button>
             <div class="hdeck-viewport ${cat.portrait ? "portrait" : ""}" data-deck-cat="${cat.key}" tabindex="0" aria-label="Deck ${cat.label}">
               <button class="edge-chevron prev" data-chev-cat="${cat.key}" data-chev-dir="-1" type="button" aria-label="Sebelumnya">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -2187,6 +2778,7 @@
             <div class="slide-pill-wrap">
               <div class="slide-track"><div class="slide-thumb"></div></div>
             </div>
+            ${cat.isWishlist ? `<a class="wl-wa-cta" href="${buildWishlistWaUrl(cat.items)}" target="_blank" rel="noopener">Pesan gaya seperti ini &#8594;</a>` : ""}
           </section>
         `;
       }).join("");
@@ -2228,6 +2820,37 @@
     function getActiveCatIndex() {
       const idx = displayCats.findIndex(c => c.key === state.focusedDeckKey);
       return idx >= 0 ? idx : 0;
+    }
+
+    function hydrateCardThumb(card) {
+      if (!card) return;
+      const img = card.querySelector("img.poster[data-src]");
+      if (!img) return;
+      const real = img.getAttribute("data-src");
+      if (real && img.getAttribute("src") !== real) {
+        img.setAttribute("src", real);
+      }
+    }
+
+    function hydrateNearbyThumbnails(catKey) {
+      const aCatIdx = getActiveCatIndex();
+      // Hydrate active category horizontal neighborhood (-2 .. +3)
+      const activeRef = deckRefs[catKey || (displayCats[aCatIdx] && displayCats[aCatIdx].key)];
+      if (activeRef) {
+        const cur = state.activeIdx[activeRef.cat.key] || 0;
+        for (let i = Math.max(0, cur - 2); i <= Math.min(activeRef.cards.length - 1, cur + 3); i++) {
+          hydrateCardThumb(activeRef.cards[i]);
+        }
+      }
+      // Hydrate peeking vertical categories (-2 .. +2, front 3 cards each)
+      for (let ci = Math.max(0, aCatIdx - 2); ci <= Math.min(displayCats.length - 1, aCatIdx + 2); ci++) {
+        const ref = deckRefs[displayCats[ci].key];
+        if (!ref) continue;
+        const cur = state.activeIdx[ref.cat.key] || 0;
+        for (let i = Math.max(0, cur - 1); i <= Math.min(ref.cards.length - 1, cur + 2); i++) {
+          hydrateCardThumb(ref.cards[i]);
+        }
+      }
     }
 
     function updateVerticalStackLayout(dragOffset = 0, isDragging = false) {
@@ -2277,8 +2900,11 @@
     function goToCategory(catKey, autoPlay = true) {
       const target = displayCats.find(c => c.key === catKey);
       if (!target) return;
+      haptic(8);
       state.focusedDeckKey = catKey;
+      try { if (!cinemaState.id) history.replaceState(null, "", `#${catKey}`); } catch (_) {}
       updateVerticalStackLayout(0, false);
+      hydrateNearbyThumbnails(catKey);
       if (autoPlay) playCardInline(catKey, state.activeIdx[catKey] || 0);
     }
 
@@ -2488,6 +3114,7 @@
     }
 
     function toggleWishlist(id) {
+      haptic(12);
       const idx = wishlistIds.indexOf(id);
       if (idx >= 0) wishlistIds.splice(idx, 1);
       else wishlistIds.unshift(id);
@@ -2504,6 +3131,7 @@
       const clamped = Math.max(0, Math.min(ref.cat.items.length - 1, idx));
       state.activeIdx[catKey] = clamped;
       updateDeckLayout(catKey);
+      hydrateNearbyThumbnails(catKey);
       if (autoPlay) playCardInline(catKey, clamped);
     }
 
@@ -2512,7 +3140,7 @@
     let rafId = null;
 
     main.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".edge-chevron, .card-ctrl-btn")) return;
+      if (e.target.closest(".edge-chevron, .card-ctrl-btn, .card-expand-btn, .wl-wa-cta, .stack-view-all")) return;
       const sec = e.target.closest("[data-section-cat]");
       const deck = e.target.closest("[data-deck-cat]");
       const card = e.target.closest(".frame");
@@ -2641,6 +3269,18 @@
     window.addEventListener("resize", () => updateVerticalStackLayout(0, false));
 
     main.addEventListener("click", (e) => {
+      const vaBtn = e.target.closest("[data-view-all]");
+      if (vaBtn) {
+        e.stopPropagation();
+        openCollage(vaBtn.dataset.viewAll);
+        return;
+      }
+      const expBtn = e.target.closest("[data-expand-id]");
+      if (expBtn) {
+        e.stopPropagation();
+        openCinemaMode(expBtn.dataset.expandId, expBtn.dataset.expandCat);
+        return;
+      }
       const likeBtn = e.target.closest("[data-like-id]");
       if (likeBtn) {
         e.stopPropagation();
@@ -2684,7 +3324,7 @@
         e.preventDefault();
         const k = jump.dataset.jump;
         drawer.classList.remove("open");
-        goToCategory(k, true);
+        openCollage(k);
         return;
       }
       if (e.target === drawer) drawer.classList.remove("open");
@@ -2721,6 +3361,7 @@
     fnoteEl.addEventListener("click", (e) => {
       if (e.target.closest("a, #fnoteCollapseX")) return;
       if (!fnoteEl.classList.contains("expanded")) {
+        haptic(8);
         fnoteEl.classList.add("expanded");
       }
     });
@@ -2745,7 +3386,154 @@
       });
     }
 
-    buildDecks(true);
+    // Tight Classic Collage View (max 12 initial thumbnails; remaining hydrate on scroll)
+    let collageIO = null;
+    const BLANK_TILE_PX = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+    function openCollage(catKey) {
+      const cat = displayCats.find(c => c.key === catKey);
+      if (!cat) return;
+      haptic(10);
+
+      // Pause inline deck video while browsing collage
+      stopAllExcept("__none__", -1);
+      state.playingCard = null;
+
+      const view = document.getElementById("collage-view");
+      const title = document.getElementById("collageTitle");
+      const sub = document.getElementById("collageSub");
+      const scroll = document.getElementById("collageScroll");
+      const grid = document.getElementById("collageGrid");
+
+      title.textContent = cat.isWishlist ? "♥ Wishlist" : cat.label;
+      sub.textContent = `${cat.items.length} video · Ketuk kartu untuk kembali ke swipe`;
+
+      if (collageIO) { collageIO.disconnect(); collageIO = null; }
+
+      const initialCap = 12; // Keep thumbnail load light on mobile
+      grid.innerHTML = cat.items.map((it, idx) => {
+        const eager = idx < initialCap;
+        const badge = it.featured
+          ? `<span class="collage-tile-tag is-feat">&#9733;</span>`
+          : (it.addedAt ? `<span class="collage-tile-tag is-new">BARU</span>` : "");
+        const delay = Math.min(idx, 12) * 24;
+        return `
+          <button class="collage-tile" type="button" data-col-cat="${cat.key}" data-col-idx="${idx}" style="animation-delay:${delay}ms" aria-label="${(it.title || "Video").replace(/"/g, "&quot;")}">
+            <img src="${eager ? (it.poster || BLANK_TILE_PX) : BLANK_TILE_PX}" data-src="${it.poster || ""}" alt="" decoding="async" onload="if(this.src.indexOf('data:image')!==0)this.classList.add('is-ready')" />
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      scroll.scrollTop = 0;
+      view.classList.add("open");
+
+      if ("IntersectionObserver" in window) {
+        collageIO = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const img = entry.target.querySelector("img[data-src]");
+            if (img) {
+              const real = img.getAttribute("data-src");
+              if (real && img.getAttribute("src") !== real) img.setAttribute("src", real);
+            }
+            collageIO.unobserve(entry.target);
+          });
+        }, { root: scroll, rootMargin: "120px 0px" });
+        grid.querySelectorAll(".collage-tile").forEach((tile, idx) => {
+          if (idx >= initialCap) collageIO.observe(tile);
+        });
+      }
+    }
+
+    function closeCollage(resumePlay = true) {
+      const view = document.getElementById("collage-view");
+      if (collageIO) { collageIO.disconnect(); collageIO = null; }
+      if (view) view.classList.remove("open");
+      if (resumePlay) {
+        playCardInline(state.focusedDeckKey, state.activeIdx[state.focusedDeckKey] || 0);
+      }
+    }
+
+    document.getElementById("collageClose").addEventListener("click", () => closeCollage(true));
+    document.getElementById("collageGrid").addEventListener("click", (e) => {
+      const tile = e.target.closest("[data-col-cat]");
+      if (!tile) return;
+      const catKey = tile.dataset.colCat;
+      const idx = parseInt(tile.dataset.colIdx, 10) || 0;
+      haptic(10);
+      state.activeIdx[catKey] = idx;
+      state.focusedDeckKey = catKey;
+      closeCollage(false);
+      updateVerticalStackLayout(0, false);
+      updateDeckLayout(catKey);
+      hydrateNearbyThumbnails(catKey);
+      setTimeout(() => playCardInline(catKey, idx), 180);
+    });
+
+    // Wire Cinema Modal controls
+    document.getElementById("cinemaClose").addEventListener("click", closeCinemaMode);
+    document.getElementById("cinema-modal").addEventListener("click", (e) => {
+      if (e.target.id === "cinema-modal") closeCinemaMode();
+    });
+    document.getElementById("cinemaMute").addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.muted = !state.muted;
+      syncMuteButtons();
+      document.getElementById("cinemaMute").innerHTML = state.muted ? ICON_MUTED : ICON_SOUND;
+      if (cinemaState.handle) {
+        try {
+          if (state.muted) cinemaState.handle.mute();
+          else { cinemaState.handle.unmute(); cinemaState.handle.volume(1); }
+        } catch (_) {}
+      }
+    });
+    document.getElementById("cinemaShareBtn").addEventListener("click", async () => {
+      const shareUrl = cinemaState.url || location.href;
+      haptic(10);
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${cinemaState.title || "Video"} — @adeeekoswara`,
+            text: `Lihat contoh video ${cinemaState.catLabel || ""} dari @adeeekoswara:`,
+            url: shareUrl
+          });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showShareToast("Link video berhasil disalin!");
+      } catch (_) {
+        prompt("Salin link video ini:", shareUrl);
+      }
+    });
+
+    // Check URL deep links: ?v=<WISTIA_ID> or #<category>
+    const params = new URLSearchParams(location.search);
+    const deepVid = params.get("v");
+    const deepHash = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
+
+    buildDecks(!deepVid);
+
+    if (deepHash && displayCats.find(c => c.key === deepHash)) {
+      goToCategory(deepHash, !deepVid);
+    }
+    if (deepVid) {
+      const found = findVideoById(deepVid);
+      if (found) {
+        const targetCat = displayCats.find(c => c.key === found.cat.key) ? found.cat.key : displayCats[0].key;
+        state.focusedDeckKey = targetCat;
+        const idxInTarget = (deckRefs[targetCat] && deckRefs[targetCat].cat.items.findIndex(it => it.id === deepVid)) ?? 0;
+        if (idxInTarget >= 0) state.activeIdx[targetCat] = idxInTarget;
+        updateVerticalStackLayout(0, false);
+        updateDeckLayout(targetCat);
+        hydrateNearbyThumbnails(targetCat);
+        setTimeout(() => openCinemaMode(deepVid, targetCat), 120);
+      } else {
+        playCardInline(state.focusedDeckKey, state.activeIdx[state.focusedDeckKey] || 0);
+      }
+    }
 
     // First-open Swipe Guide — fade out & stop animation on any first interaction
     (function initSwipeGuide() {
