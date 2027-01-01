@@ -1471,29 +1471,7 @@
       }
     });
 
-    // Auto-switch active playing video to the deck most visible on screen
-    const visibleRatios = {};
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const k = entry.target.dataset.sectionCat;
-          visibleRatios[k] = entry.intersectionRatio;
-        });
-        let bestKey = null;
-        let bestRatio = 0.45;
-        Object.keys(visibleRatios).forEach(k => {
-          if (visibleRatios[k] > bestRatio) {
-            bestRatio = visibleRatios[k];
-            bestKey = k;
-          }
-        });
-        if (bestKey && bestKey !== state.focusedDeckKey) {
-          state.focusedDeckKey = bestKey;
-          playCardInline(bestKey, state.activeIdx[bestKey]);
-        }
-      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-      CATEGORIES.forEach(c => io.observe(deckRefs[c.key].sec));
-    }
+
 
     // Category Drawer
     const drawer = document.getElementById("drawer");
@@ -1533,9 +1511,35 @@
 
     // Init & autoplay first card inline (muted, looped) + subtle nudge
     initDOM();
-    const firstCard = deckRefs[CATEGORIES[0].key].cards[0];
+    const firstCard = deckRefs[CATEGORIES[0].key] && deckRefs[CATEGORIES[0].key].cards[0];
     if (firstCard) firstCard.classList.add("nudge-once");
     playCardInline(CATEGORIES[0].key, 0);
+
+    // Auto-switch active playing video to the deck most visible on screen (AFTER initDOM!)
+    const visibleRatios = {};
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const k = entry.target.dataset.sectionCat;
+          visibleRatios[k] = entry.intersectionRatio;
+        });
+        let bestKey = null;
+        let bestRatio = 0.45;
+        Object.keys(visibleRatios).forEach(k => {
+          if (visibleRatios[k] > bestRatio) {
+            bestRatio = visibleRatios[k];
+            bestKey = k;
+          }
+        });
+        if (bestKey && bestKey !== state.focusedDeckKey) {
+          state.focusedDeckKey = bestKey;
+          playCardInline(bestKey, state.activeIdx[bestKey]);
+        }
+      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+      CATEGORIES.forEach(c => {
+        if (deckRefs[c.key] && deckRefs[c.key].sec) io.observe(deckRefs[c.key].sec);
+      });
+    }
   </script>
 </body>
 </html>
