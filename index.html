@@ -778,14 +778,24 @@
       cursor: pointer;
       padding: 0 4px;
     }
+    .drawer-summary {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -6px 0 12px;
+      line-height: 1.4;
+    }
     .drawer-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      max-height: 60vh;
+      overflow-y: auto;
     }
     .drawer-item {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       padding: 11px 14px;
       border-radius: 14px;
       color: var(--text);
@@ -797,6 +807,112 @@
       transition: background 0.18s var(--ease);
     }
     .drawer-item:hover { background: var(--drawer-item-hover); }
+    .drawer-label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .drawer-badge {
+      flex-shrink: 0;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .capsule.recent-pill {
+      border-color: rgba(120, 180, 255, 0.45);
+      background: rgba(48, 108, 210, 0.20);
+    }
+
+    /* Swipe Guide Overlay — 80% transparent, no blur, transform+opacity only */
+    #swipe-guide {
+      position: fixed;
+      inset: 0;
+      z-index: 935;
+      background: rgba(7, 8, 13, 0.20);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.34s ease;
+    }
+    #swipe-guide.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sg-stage {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sg-mover {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: swipeGuideHand 2.8s ease-in-out infinite;
+    }
+    .sg-ripple {
+      position: absolute;
+      top: 2px;
+      left: 11px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      opacity: 0;
+      transform: scale(0.45);
+      animation: swipeGuideRipple 2.8s ease-in-out infinite;
+    }
+    .sg-hand {
+      position: relative;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+    }
+    .sg-text {
+      text-align: center;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72), 0 0 2px rgba(0, 0, 0, 0.85);
+      padding: 0 20px;
+    }
+    @keyframes swipeGuideHand {
+      0%   { transform: translate(0px, 0px); }
+      14%  { transform: translate(34px, 0px); }
+      25%  { transform: translate(0px, 0px); }
+      39%  { transform: translate(-34px, 0px); }
+      50%  { transform: translate(0px, 0px); }
+      64%  { transform: translate(0px, -32px); }
+      75%  { transform: translate(0px, 0px); }
+      89%  { transform: translate(0px, 32px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes swipeGuideRipple {
+      0%, 25%, 50%, 75% { transform: scale(0.45); opacity: 0.85; }
+      14%, 39%, 64%, 89% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(0.45); opacity: 0; }
+    }
 
     /* Transparent frosted glass "mau bikin apa?" menu */
     #needsDrawer {
@@ -922,7 +1038,7 @@
   <nav class="dock" aria-label="Navigasi utama">
     <button class="dock-left" id="openDrawer" type="button">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>
-      Kategori
+      <span id="dockCatLabel">Kategori</span>
     </button>
     <button class="dock-cta" id="openNeeds" type="button">mau bikin apa? bilang aja di sini</button>
     <div class="dock-icons">
@@ -942,6 +1058,7 @@
         <span>Kategori</span>
         <button class="drawer-close" id="closeDrawer" type="button" aria-label="Tutup">&#215;</button>
       </div>
+      <p class="drawer-summary" id="drawerSummary"></p>
       <div class="drawer-list" id="drawerList"></div>
     </div>
   </div>
@@ -955,6 +1072,22 @@
       </div>
       <p class="needs-sub">Pilih kebutuhanmu — langsung terhubung ke WhatsApp dengan pesan otomatis.</p>
       <div class="needs-grid" id="needsGrid"></div>
+    </div>
+  </div>
+
+  <!-- First-open Swipe Guide Overlay (Option 2: Finger Gesture + Ripple, 80% Transparent) -->
+  <div id="swipe-guide" aria-hidden="true">
+    <div class="sg-stage">
+      <div class="sg-mover">
+        <span class="sg-ripple"></span>
+        <svg class="sg-hand" viewBox="0 0 24 24" fill="#ffffff" stroke="rgba(0,0,0,0.42)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M10.5 3.5a1.5 1.5 0 0 1 3 0V11h.6a1.5 1.5 0 0 1 1.5 1.1l.2.5h.6a1.5 1.5 0 0 1 1.5 1.2l.2.6h.3a1.5 1.5 0 0 1 1.5 1.5v1.6c0 2.9-2.1 5-5 5h-2.8c-1.8 0-3.4-.9-4.4-2.4l-2.6-3.9a1.4 1.4 0 0 1 2.2-1.7l1.8 1.5V3.5z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="sg-text">
+      Geser kiri/kanan: video<br />
+      Atas/bawah: kategori
     </div>
   </div>
 
@@ -1044,7 +1177,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/21a57541a6cbb77628343f5fd3282e976a3a6090.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:58+00:00"
       },
       {
         "type": "wistia",
@@ -1053,7 +1187,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/0308de475b244be07f2da83357031415fe0532f4.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:47+00:00"
       },
       {
         "type": "wistia",
@@ -1062,7 +1197,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/7c62f0c83290a3c72e688fdef10c97816c9f6434.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:50+00:00"
       },
       {
         "type": "wistia",
@@ -1071,7 +1207,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/144852c457a99843e3f6f0ca120d07d929ea5909.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:51+00:00"
       },
       {
         "type": "wistia",
@@ -1080,7 +1217,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/46ba4e23597be392cadf8281781c52c984af3d81.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:59+00:00"
       },
       {
         "type": "wistia",
@@ -1089,7 +1227,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/abe0525858d2940ebedbed86240a6c024631fc82.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:56+00:00"
       }
     ]
   },
@@ -1169,7 +1308,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/a41b50c1c382a67e20249521f8509dad684fb413.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:37+00:00"
       },
       {
         "type": "wistia",
@@ -1178,7 +1318,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/67ca1d63e4e3421ba0786936829357709dd2dee1.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:38+00:00"
       },
       {
         "type": "wistia",
@@ -1187,7 +1328,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/1a7fb418df428a0b24e1e7d3ea06900dd47dfb21.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:32+00:00"
       }
     ]
   },
@@ -1394,7 +1536,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/1723426bc32b7a17909a9aa022eae8c805e9b082.jpg?image_crop_resized=320x240",
         "w": 1440,
         "h": 1080,
-        "ar": "ar-4-3"
+        "ar": "ar-4-3",
+        "addedAt": "2027-01-01T21:26:53+00:00"
       },
       {
         "type": "wistia",
@@ -1403,7 +1546,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/7236f01d5cbd58058b64b25c5867945e76e770f5.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:26:57+00:00"
       },
       {
         "type": "wistia",
@@ -1412,7 +1556,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/75f747ef2e39f5f8dd423ff5adacc23896607bca.jpg?image_crop_resized=320x240",
         "w": 1440,
         "h": 1080,
-        "ar": "ar-4-3"
+        "ar": "ar-4-3",
+        "addedAt": "2027-01-01T21:26:57+00:00"
       },
       {
         "type": "wistia",
@@ -1421,7 +1566,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/3d9f5e20d6e087f7a19db604b50bb9a9a547efd2.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:00+00:00"
       }
     ]
   },
@@ -1501,7 +1647,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/cc38513b771eaca84cc1b971d84823b9042788a0.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:02+00:00"
       },
       {
         "type": "wistia",
@@ -1510,7 +1657,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/dc037a40904c705e17405ac3fba11ae8bd449b00.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:02+00:00"
       },
       {
         "type": "wistia",
@@ -1519,7 +1667,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/f0644f804fd2da55adac38e09b16d86381c2303d.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:05+00:00"
       },
       {
         "type": "wistia",
@@ -1528,7 +1677,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/cbcca879ddf7f5137f0564f1ea9039f2d617aa29.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:06+00:00"
       },
       {
         "type": "wistia",
@@ -1537,7 +1687,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/0f4820205e47676de081b2b303aec652c3050d1d.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:06+00:00"
       },
       {
         "type": "wistia",
@@ -1546,7 +1697,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/26e462ce76bae9cfaad578dc48f130b66712a6b1.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:09+00:00"
       },
       {
         "type": "wistia",
@@ -1555,7 +1707,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/e04c6de597f55bba075a57240432140cd82eb61b.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:12+00:00"
       },
       {
         "type": "wistia",
@@ -1564,7 +1717,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/758e412ac08b53c56745bd8ea576f6f9ad31eca2.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:11+00:00"
       }
     ]
   },
@@ -1628,7 +1782,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/aa8d2c921a2dec22419c8b3b9d205814d139e7bf.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:14+00:00"
       },
       {
         "type": "wistia",
@@ -1637,7 +1792,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/2a104688aff12c068d60300ad17bfde3bd186413.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:15+00:00"
       },
       {
         "type": "wistia",
@@ -1646,7 +1802,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/88be2c550dd0521f3ed8103f012fe4d93e1e3e4b.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:17+00:00"
       },
       {
         "type": "wistia",
@@ -1655,7 +1812,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/356d3a51f7998b7a05e5abbd2e7aa2d594a927cb.jpg?image_crop_resized=360x202",
         "w": 1080,
         "h": 608,
-        "ar": "ar-16-9"
+        "ar": "ar-16-9",
+        "addedAt": "2027-01-01T21:27:17+00:00"
       }
     ]
   },
@@ -1711,7 +1869,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/0d9cf63bc1a9f6a2badee3e1093c88c54cb86204.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:26:18+00:00"
       },
       {
         "type": "wistia",
@@ -1720,7 +1879,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/08baca1d06e74b8a2d581ca0b2a7a8ccdf4f57e1.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:28:01+00:00"
       },
       {
         "type": "wistia",
@@ -1729,7 +1889,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/a0d20f5f1dc2042212046d411a4c28d0be805e4f.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:28:03+00:00"
       },
       {
         "type": "wistia",
@@ -1738,7 +1899,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/00fe3eb790cd79e24366a07f27a5e5f1e868d54e.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:28:07+00:00"
       },
       {
         "type": "wistia",
@@ -1747,7 +1909,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/8681b176db313f9f8e6250abf2116000db1090cd.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:28:05+00:00"
       }
     ]
   },
@@ -1787,7 +1950,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/d22d802bc361bb046d0d571b33329a734c7ddc88.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:26:52+00:00"
       },
       {
         "type": "wistia",
@@ -1796,7 +1960,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/54a89e2f450ef7437b1090994f76f38a44907ab8.jpg?image_crop_resized=360x202",
         "w": 1920,
         "h": 1080,
-        "ar": "ar-16-9"
+        "ar": "ar-16-9",
+        "addedAt": "2027-01-01T21:26:51+00:00"
       }
     ]
   },
@@ -1844,7 +2009,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/08c73312569e7d2bb20d239d1bec9e6279a55d63.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:19+00:00"
       },
       {
         "type": "wistia",
@@ -1853,7 +2019,8 @@
         "poster": "https://embed-ssl.wistia.com/deliveries/2fa4a6acaf6387978be2cc06d3c70657b068a21d.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
-        "ar": "ar-9-16"
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:27:20+00:00"
       }
     ]
   }
@@ -1884,6 +2051,51 @@
       try { localStorage.setItem(WISH_KEY, JSON.stringify(wishlistIds)); } catch (_) {}
     }
 
+    function sortFeaturedFirst(items) {
+      return items
+        .map((it, idx) => ({ it, idx }))
+        .sort((a, b) => {
+          const af = a.it && a.it.featured === true ? 0 : 1;
+          const bf = b.it && b.it.featured === true ? 0 : 1;
+          return af !== bf ? af - bf : a.idx - b.idx;
+        })
+        .map(x => x.it);
+    }
+
+    function getRecentItems(limit = 12) {
+      const all = [];
+      CATEGORIES.forEach((c, catIdx) => {
+        c.items.forEach((it, itemIdx) => {
+          const ts = it.addedAt ? Date.parse(it.addedAt) : NaN;
+          all.push({
+            item: { ...it, portrait: !!c.portrait },
+            hasDate: !isNaN(ts),
+            ts: isNaN(ts) ? 0 : ts,
+            hasTitle: !!it.title,
+            order: itemIdx * 100 + catIdx
+          });
+        });
+      });
+      const picked = [];
+      const seen = new Set();
+      const pushEntry = (entry) => {
+        if (picked.length >= limit || seen.has(entry.item.id)) return;
+        seen.add(entry.item.id);
+        picked.push(entry.item);
+      };
+      all
+        .filter(x => x.hasDate)
+        .sort((a, b) => b.ts - a.ts)
+        .forEach(pushEntry);
+      if (picked.length < limit) {
+        all
+          .filter(x => !x.hasDate)
+          .sort((a, b) => (b.hasTitle - a.hasTitle) || (b.order - a.order))
+          .forEach(pushEntry);
+      }
+      return picked;
+    }
+
     function getDisplayCategories() {
       const list = [];
       if (wishlistIds.length > 0) {
@@ -1897,7 +2109,21 @@
           items: wItems
         });
       }
-      return list.concat(CATEGORIES);
+      const recentItems = getRecentItems(12);
+      if (recentItems.length > 0) {
+        const rPortCount = recentItems.filter(x => x.portrait).length;
+        list.push({
+          key: "recent",
+          label: "Baru Ditambahkan",
+          isRecent: true,
+          portrait: rPortCount >= recentItems.length / 2,
+          items: recentItems
+        });
+      }
+      return list.concat(CATEGORIES.map(c => ({
+        ...c,
+        items: sortFeaturedFirst(c.items)
+      })));
     }
 
     window._wq = window._wq || [];
@@ -1947,7 +2173,7 @@
         return `
           <section class="stack-section ${cat.isWishlist ? "is-wishlist" : ""} ${cat.key === state.focusedDeckKey ? "is-active-deck" : ""}" id="sec-${cat.key}" data-section-cat="${cat.key}">
             <div class="stack-head">
-              <span class="capsule ${cat.isWishlist ? "wish-pill" : ""}">${cat.isWishlist ? "&#9829; Wishlist" : cat.label}</span>
+              <span class="capsule ${cat.isWishlist ? "wish-pill" : (cat.isRecent ? "recent-pill" : "")}">${cat.isWishlist ? "&#9829; Wishlist" : cat.label}</span>
             </div>
             <div class="hdeck-viewport ${cat.portrait ? "portrait" : ""}" data-deck-cat="${cat.key}" tabindex="0" aria-label="Deck ${cat.label}">
               <button class="edge-chevron prev" data-chev-cat="${cat.key}" data-chev-dir="-1" type="button" aria-label="Sebelumnya">
@@ -1980,9 +2206,16 @@
         updateDeckLayout(cat.key);
       });
 
+      const totalCats = CATEGORIES.length;
+      const totalVideos = CATEGORIES.reduce((sum, c) => sum + c.items.length, 0);
+      const dockCatLabel = document.getElementById("dockCatLabel");
+      if (dockCatLabel) dockCatLabel.textContent = `Kategori (${totalCats})`;
+      const drawerSummary = document.getElementById("drawerSummary");
+      if (drawerSummary) drawerSummary.textContent = `${totalVideos} video · ${totalCats} kategori`;
+
       const dl = document.getElementById("drawerList");
       dl.innerHTML = displayCats.map(c =>
-        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}">${c.isWishlist ? "&#9829; Wishlist" : c.label}</a>`
+        `<a class="drawer-item" href="#sec-${c.key}" data-jump="${c.key}"><span class="drawer-label">${c.isWishlist ? "&#9829; Wishlist" : c.label}</span><span class="drawer-badge">${c.items.length}</span></a>`
       ).join("");
 
       updateVerticalStackLayout(0);
@@ -2513,6 +2746,22 @@
     }
 
     buildDecks(true);
+
+    // First-open Swipe Guide — fade out & stop animation on any first interaction
+    (function initSwipeGuide() {
+      const guide = document.getElementById("swipe-guide");
+      if (!guide) return;
+      let dismissed = false;
+      const events = ["pointerdown", "touchstart", "wheel", "keydown", "click"];
+      const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
+        guide.classList.add("is-hidden");
+        events.forEach(ev => window.removeEventListener(ev, dismiss, true));
+        setTimeout(() => { guide.style.display = "none"; }, 380);
+      };
+      events.forEach(ev => window.addEventListener(ev, dismiss, { capture: true, passive: true }));
+    })();
   </script>
 </body>
 </html>
