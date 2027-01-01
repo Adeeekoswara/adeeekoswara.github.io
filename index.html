@@ -1146,6 +1146,41 @@
       height: 100% !important;
       object-fit: cover !important;
     }
+
+    /* Subtle top-right plain-text watermark on all video & thumbnail frames */
+    .wm-mark {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      z-index: 6;
+      font-size: 9px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      opacity: 0.10;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-shadow: none;
+      transform: rotate(0deg);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+    }
+    .collage-tile .wm-mark {
+      z-index: 3;
+      font-size: 7.5px;
+    }
+    @media (max-width: 640px) {
+      .frame .wm-mark {
+        font-size: 7.5px;
+      }
+      .collage-tile .wm-mark {
+        font-size: 7px;
+      }
+    }
     .cinema-mute {
       position: absolute;
       bottom: 12px;
@@ -1541,6 +1576,7 @@
       <div class="cinema-frame ar-9-16" id="cinemaFrame">
         <img class="cinema-poster" id="cinemaPoster" src="" alt="" />
         <div class="cinema-slot" id="cinemaSlot"></div>
+        <span class="wm-mark" aria-hidden="true">@adeeekoswara</span>
         <span class="cinema-q-badge" id="cinemaQBadge">1080p</span>
         <button class="cinema-mute" id="cinemaMute" type="button" aria-label="Suara"></button>
       </div>
@@ -3221,13 +3257,13 @@
       },
       {
         "type": "wistia",
-        "id": "ttkdz7m0fy",
-        "title": "[Ilustrasi] Salinan Salinan 4-GRANULOMATOUS-MASTITIS.mp4",
-        "poster": "https://embed-ssl.wistia.com/deliveries/2921c745f255b8add567055842205c6aff4134fe.jpg?image_crop_resized=225x400",
+        "id": "inkwl8mwul",
+        "title": "[Ilustrasi] Salinan Salinan 7mp4",
+        "poster": "https://embed-ssl.wistia.com/deliveries/cc2f98d04a0154d72415fd0ce1b7371f1ef8ebb1.jpg?image_crop_resized=225x400",
         "w": 1080,
         "h": 1920,
         "ar": "ar-9-16",
-        "addedAt": "2027-01-01T23:42:10+00:00"
+        "addedAt": "2027-01-01T23:55:54+00:00"
       },
       {
         "type": "wistia",
@@ -3730,6 +3766,17 @@
     "items": [
       {
         "type": "wistia",
+        "id": "op5gl1hmp9",
+        "title": "[Animation] bola.anime.mp4",
+        "poster": "https://embed-ssl.wistia.com/deliveries/d22d802bc361bb046d0d571b33329a734c7ddc88.jpg?image_crop_resized=225x400",
+        "w": 1080,
+        "h": 1920,
+        "ar": "ar-9-16",
+        "addedAt": "2027-01-01T21:26:52+00:00",
+        "featured": true
+      },
+      {
+        "type": "wistia",
         "id": "j39zetvhr0",
         "poster": "https://embed-ssl.wistia.com/deliveries/f9ff484658047e2abec69bc5d2755347810b48a9.jpg?image_crop_resized=225x400",
         "w": 720,
@@ -3751,16 +3798,6 @@
         "w": 960,
         "h": 540,
         "ar": "ar-16-9"
-      },
-      {
-        "type": "wistia",
-        "id": "op5gl1hmp9",
-        "title": "[Animation] bola.anime.mp4",
-        "poster": "https://embed-ssl.wistia.com/deliveries/d22d802bc361bb046d0d571b33329a734c7ddc88.jpg?image_crop_resized=225x400",
-        "w": 1080,
-        "h": 1920,
-        "ar": "ar-9-16",
-        "addedAt": "2027-01-01T21:26:52+00:00"
       },
       {
         "type": "wistia",
@@ -4255,6 +4292,7 @@
             <div class="frame ${item.ar || (cat.portrait ? "ar-9-16" : "ar-16-9")}" data-cat="${cat.key}" data-idx="${idx}" data-vid="${item.id}">
               <img class="poster ${eagerSet.has(`${cat.key}:${idx}`) ? "is-loading" : ""}" src="${eagerSet.has(`${cat.key}:${idx}`) ? (item.poster || BLANK_PX) : BLANK_PX}" data-src="${item.poster || ""}" alt="" loading="eager" decoding="async" fetchpriority="${catIndex === 0 && idx === 0 ? "high" : "low"}" onload="if(this.src.indexOf('data:image')!==0)this.classList.add('is-ready')" draggable="false" />
               <div class="wistia-slot" data-slot-for="${item.id}"></div>
+              <span class="wm-mark" aria-hidden="true">@adeeekoswara</span>
               <div class="card-gesture-layer"></div>
               <div class="tap-flash" aria-hidden="true"></div>
               <span class="card-micro-tag ${item.featured ? "is-feat" : (item.addedAt ? "is-new" : "")}">${item.featured ? "&#9733; Pilihan" : (item.addedAt ? "BARU" : ((item.ar || "ar-9-16").replace("ar-", "").replace("-", ":")))}</span>
@@ -4927,6 +4965,7 @@
         return `
           <button class="collage-tile" type="button" data-col-cat="${cat.key}" data-col-idx="${idx}" style="animation-delay:${delay}ms" aria-label="${(it.title || "Video").replace(/"/g, "&quot;")}">
             <img src="${eager ? (it.poster || BLANK_TILE_PX) : BLANK_TILE_PX}" data-src="${it.poster || ""}" alt="" decoding="async" onload="if(this.src.indexOf('data:image')!==0)this.classList.add('is-ready')" />
+            <span class="wm-mark" aria-hidden="true">@adeeekoswara</span>
             ${badge}
           </button>
         `;
