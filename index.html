@@ -1150,8 +1150,8 @@
     /* Subtle top-right plain-text watermark on all video & thumbnail frames */
     .wm-mark {
       position: absolute;
-      top: 4px;
-      right: 4px;
+      top: 10px;
+      right: 10px;
       z-index: 6;
       font-size: 9px;
       font-weight: 500;
@@ -1295,6 +1295,8 @@
       background: rgba(12, 14, 20, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: transform 0.16s ease, background 0.16s ease;
     }
@@ -4310,7 +4312,7 @@
             <div class="stack-head">
               <span class="capsule ${cat.isWishlist ? "wish-pill" : (cat.isRecent ? "recent-pill" : "")}">${cat.isWishlist ? "&#9829; Wishlist" : cat.label}</span>
             </div>
-            <button class="stack-view-all" type="button" data-view-all="${cat.key}" aria-label="Lihat semua ${cat.label}">View All &#8594;</button>
+            <button class="stack-view-all" type="button" data-view-all="${cat.key}" aria-label="Lihat semua ${cat.label}">View All ${cat.label} &#8594;</button>
             <div class="hdeck-viewport ${cat.portrait ? "portrait" : ""}" data-deck-cat="${cat.key}" tabindex="0" aria-label="Deck ${cat.label}">
               <button class="edge-chevron prev" data-chev-cat="${cat.key}" data-chev-dir="-1" type="button" aria-label="Sebelumnya">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
